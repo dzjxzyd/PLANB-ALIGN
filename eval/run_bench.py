@@ -73,8 +73,8 @@ def load(dataset, column, fold):
     return x, y, split
 
 
-def run(tag, dataset, fold, precision, lr, protocol, out):
-    seed, reg = 42 + fold, is_regression(dataset)
+def run(tag, dataset, fold, precision, lr, protocol, out, shift=0):
+    seed, reg = 42 + fold + shift, is_regression(dataset)
     task = build_task_adapter("regression" if reg else "binary_classification")
     cfg = PLMConfig(model_name=tag, task_type=task.task_type, runtime=RuntimeSettings(bf16=precision == "bf16"),
                     training=TrainingSettings(learning_rate=lr))  # the class defaults are the paper's settings
@@ -129,7 +129,9 @@ if __name__ == "__main__":
     ap.add_argument("--lr", type=float, default=5e-5)
     ap.add_argument("--protocol", default="exact")
     ap.add_argument("--out", default="runs", help="folder inside results/")
+    ap.add_argument("--seed-shift", type=int, default=0, help="added to the run seed; for repeats of the same splits, which go to another --out folder")
     a = ap.parse_args()
+    assert a.seed_shift == 0 or a.out != "runs", "repeats must not mix with the runs of the protocol"
     torch.set_num_threads(1)
     if os.environ.get("PLANB_DETERMINISTIC"):  # only for the alignment check
         torch.use_deterministic_algorithms(True)
@@ -149,7 +151,7 @@ if __name__ == "__main__":
         except FileExistsError:
             continue
         try:
-            v, sec, ep = run(tag, d, f, a.precision, a.lr, a.protocol, out)
+            v, sec, ep = run(tag, d, f, a.precision, a.lr, a.protocol, out, a.seed_shift)
             print(f"[done] {tag} {d} {f} {v:.4f} {sec:.0f}s {ep} epochs", flush=True)
         except Exception:
             out.with_suffix(".error").write_text(traceback.format_exc())
