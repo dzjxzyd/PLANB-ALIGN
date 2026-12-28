@@ -1,4 +1,5 @@
 """Where things live on the GPU machine. Override the root with PLANB_ROOT."""
+import functools
 import os
 import subprocess
 from pathlib import Path
@@ -37,7 +38,11 @@ def is_regression(dataset):
     return dataset in NAT_REG or dataset in NC_REG
 
 
+@functools.lru_cache(None)
 def code_commit():
-    """Commit of this repository, with '-dirty' if a tracked or new file differs from it."""
+    """Commit of this repository when the process first asks (at start-up), with '-dirty' if a tracked or new file differs from it."""
     g = lambda *a: subprocess.run(["git", "-C", str(CODE), *a], capture_output=True, text=True).stdout.strip()
     return g("rev-parse", "--short=12", "HEAD") + ("-dirty" if g("status", "--porcelain") else "")
+
+
+code_commit()
