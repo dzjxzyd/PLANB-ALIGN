@@ -1,0 +1,50 @@
+# Plan B: aligning a SMILES encoder with a sequence encoder
+
+PeptideCLM-2 (`aaronfeller/peptideclm-2-mlm-small`, SMILES) is trained so that its vector of a natural peptide points to the vector that the
+frozen PepBERT-large (`dzjxzyd/PepBERT-large-UniParc`, letters) gives for the same peptide. Specification: `peptide-lm-v3-plan-b.md` and
+`peptide-lm-v3-eval.md` (28 December 2026). Results: `../results-PLANB-ALIGN`.
+
+## Folders
+
+| folder | content |
+|---|---|
+| `data/` | `fetch_columns.py` (SMILES column of the PeptideCLM-2 pretraining data), `prepare_pairs.py`, `embed_pairs.py`, `prepare_retention.py`, `overlap.py`, checks |
+| `model/` | `clm2.py` (PeptideCLM-2, same weights and maths as published, faster), `pepbert.py`, `align.py` (projection heads, temperature, loss) |
+| `train/` | `batches.py` (CPU side of a step), `train_align.py` |
+| `diag/` | `prepare_diag.py`, `diagnostics.py` (E1 to E4), `modification_probe.py` (two extra diagnostics) |
+| `eval/` | `run_bench.py` (fine-tuning), `probe.py` (row B-X), `collect.py` (long table, summary, paired comparisons), `check_*.py` (alignment checks) |
+| `configs/` | one file per run: `B1`, `B1-noRet`, `B1-noHard` |
+| `scripts/` | `chain.sh` (everything up to decision point G1), `bench.sh`, `run_official_checks.sh`, `pull_results.sh` (run on Sonic) |
+| `tests/` | encoders against the published models, mutants and modified peptides, the rule that keeps benchmark molecules out of training |
+
+## Rebuild from nothing
+
+The machine needs `/workspace/planb` with `third_party/` (PepBenchmark `2fdb732`, PepBERT-large `9a64450`, PeptideCLM-2 `6b9708d`, HELM-BERT `790c35e`),
+`hf/` (the three published models), `data/PepBenchData`, `data/pairs_raw`, `data/uniparc` and a Python 3.11 environment `venv/`
+(versions in `results-PLANB-ALIGN/logs/pip_freeze.txt`). Another root folder can be set with `PLANB_ROOT`. Then, inside `code/`:
+
+```
+python data/fetch_columns.py lipids; python data/fetch_columns.py small_molecules; python data/fetch_columns.py peptides
+python data/prepare_pairs.py; python data/embed_pairs.py; python data/prepare_retention.py; python diag/prepare_diag.py
+python -m pytest tests
+scripts/run_official_checks.sh; scripts/run_check2_deterministic.sh; python eval/check_alignment.py
+scripts/chain.sh
+```
+
+A training run that was interrupted continues from its last checkpoint when the same command is given again. The content of a batch depends only on
+the seed and the step number.
+
+## Result files
+
+`results/pepbench_long.csv` has the columns agreed in the evaluation rules: one row per run and metric. `roc-auc` and `pr-auc` are multiplied by 100.
+`model_tag`: `P`, `B0`, `B1`, `B1-noRet`, `B-X` (probes on frozen vectors, `input_mode` says fitted on what and tested on what, `protocol` is `probe`)
+and `rule` (any modification means positive; `input_mode` `rule`). `results/runs/<model>/<data set>__<split>.npz` keeps labels and predictions of every run.
+
+## Things to know
+
+- Random SMILES must be written from a molecule that was read from SMILES. Straight from `Chem.MolFromSequence`, RDKit 2025.9.6 gets a stereocentre
+  wrong in more than 10 % of the random spellings; the canonical spelling is right.
+- In the PeptideCLM-2 pretraining data two file names are swapped: `peptides` holds PubChem small molecules, `small_molecules` natural peptides.
+- The published tokenizer turns `12` (two ring digits in a row, in every tryptophan) into `[UNK]`. It did so in pretraining too, so it is left as it is.
+- One fine-tuning run on the GPU does not repeat exactly: the same code and seed moved one split by almost 6 AUC points. With
+  `PLANB_DETERMINISTIC=1` most runs repeat to the last digit; the P row is run that way. Compare averages over the five splits.
