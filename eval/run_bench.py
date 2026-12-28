@@ -75,6 +75,7 @@ def load(dataset, column, fold):
 
 def run(tag, dataset, fold, precision, lr, protocol, out, shift=0):
     seed, reg = 42 + fold + shift, is_regression(dataset)
+    assert precision != "fp32" or not torch.backends.cuda.matmul.allow_tf32, "TF32 is on: source scripts/env.sh"
     task = build_task_adapter("regression" if reg else "binary_classification")
     cfg = PLMConfig(model_name=tag, task_type=task.task_type, runtime=RuntimeSettings(bf16=precision == "bf16"),
                     training=TrainingSettings(learning_rate=lr))  # the class defaults are the paper's settings
@@ -111,7 +112,7 @@ def run(tag, dataset, fold, precision, lr, protocol, out, shift=0):
            "dataset": dataset, "task": task.task_type, "split_type": split_type(dataset), "run_seed": seed, "fold_seed": fold,
            "valid": score["valid"], "test": score["test"], "n": [len(part[k]) for k in ("train", "valid", "test")],
            "best_epoch": round(min(val)[1]), "epochs": len(val), "val_loss": [v for v, _ in val], "max_len_tokens": longest + 5,
-           "truncated_frac": 0.0, "protocol": protocol, "lr": lr, "precision": precision, "code_commit": code_commit(),
+           "truncated_frac": 0.0, "protocol": protocol, "lr": lr, "precision": precision, "tf32": torch.backends.cuda.matmul.allow_tf32, "code_commit": code_commit(),
            "pepbench_commit": BENCH_COMMIT, "date": datetime.date.today().isoformat(), "train_seconds": round(seconds, 1),
            "peak_gb": round(torch.cuda.max_memory_allocated() / 2 ** 30, 2)}
     np.savez_compressed(out.with_suffix(".npz"), **npz)

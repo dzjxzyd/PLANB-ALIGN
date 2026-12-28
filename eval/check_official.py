@@ -29,6 +29,7 @@ if kind == "esm":
     import torch
     from pepbenchmark.model.plm_model import build_plm_model
     torch.set_num_threads(1)
+    assert not torch.backends.cuda.matmul.allow_tf32, "TF32 is on: source scripts/env.sh"
     if os.environ.get("PLANB_DETERMINISTIC"):
         torch.use_deterministic_algorithms(True)
     ds = SinglePeptideDatasetManager(dataset, official_feature_names=["fasta", "label"], dataset_dir=str(BENCH))
