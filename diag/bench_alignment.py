@@ -18,12 +18,13 @@ from paths import BENCH, DATA, NAT_CLS, NATURAL, RESULTS
 tag = sys.argv[1]
 seq, a, s = {}, [], []
 for d in NATURAL:
-    z = np.load(DATA / "probe" / tag / f"{d}.npz")
+    with np.load(DATA / "probe" / tag / f"{d}.npz") as f:
+        z_a, z_s = f["a"], f["s"]
     for i, x in enumerate(pd.read_csv(BENCH / d / "fasta.csv")["feature"].astype(str)):
         if x not in seq:
             seq[x] = len(a)
-            a.append(z["a"][i])
-            s.append(z["s"][i])
+            a.append(z_a[i])
+            s.append(z_s[i])
 a, s, n = np.stack(a), np.stack(s), np.array([len(x) for x in seq])
 rng, rows = np.random.default_rng(0), []
 bins = [(1, 4), (5, 7), (8, 10), (11, 15), (16, 20), (21, 30), (31, 40), (41, 50)]
