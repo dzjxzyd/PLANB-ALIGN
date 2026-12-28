@@ -14,7 +14,7 @@ frozen PepBERT-large (`dzjxzyd/PepBERT-large-UniParc`, letters) gives for the sa
 | `diag/` | `prepare_diag.py`, `diagnostics.py` (E1 to E4), `modification_probe.py` (two extra diagnostics) |
 | `eval/` | `run_bench.py` (fine-tuning), `probe.py` (row B-X), `collect.py` (long table, summary, paired comparisons), `check_*.py` (alignment checks) |
 | `configs/` | one file per run: `B1`, `B1-noRet`, `B1-noHard` |
-| `scripts/` | `chain.sh` (everything up to decision point G1), `bench.sh`, `run_official_checks.sh`, `pull_results.sh` (run on Sonic) |
+| `scripts/` | `chain.sh` (everything up to decision point G1), `bench.sh`, `env.sh` (switches TF32 off), `fp32_checks.sh` (alignment checks and P row in real FP32), `repeats.sh`, `pull_results.sh` (run on Sonic) |
 | `tests/` | encoders against the published models, mutants and modified peptides, the rule that keeps benchmark molecules out of training |
 
 ## Rebuild from nothing
@@ -27,7 +27,7 @@ The machine needs `/workspace/planb` with `third_party/` (PepBenchmark `2fdb732`
 python data/fetch_columns.py lipids; python data/fetch_columns.py small_molecules; python data/fetch_columns.py peptides
 python data/prepare_pairs.py; python data/embed_pairs.py; python data/prepare_retention.py; python diag/prepare_diag.py
 python -m pytest tests
-scripts/run_official_checks.sh; scripts/run_check2_deterministic.sh; python eval/check_alignment.py
+scripts/run_official_checks.sh; scripts/fp32_checks.sh; python eval/check_alignment.py   # check_alignment.py also reads the first round, which ran with TF32
 scripts/chain.sh
 ```
 
@@ -42,6 +42,8 @@ and `rule` (any modification means positive; `input_mode` `rule`). `results/runs
 
 ## Things to know
 
+- The NVIDIA container sets `TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=1`, so "FP32" is silently reduced precision unless `scripts/env.sh` is sourced. `run_bench.py` and
+  `check_official.py` now stop in that case. The runs of B0, B1 and B1-noRet in Q10 are bf16 with a TF32 head; the effect of TF32 was at most 0.014 AUC in 25 runs of P.
 - Random SMILES must be written from a molecule that was read from SMILES. Straight from `Chem.MolFromSequence`, RDKit 2025.9.6 gets a stereocentre
   wrong in more than 10 % of the random spellings; the canonical spelling is right.
 - In the PeptideCLM-2 pretraining data two file names are swapped: `peptides` holds PubChem small molecules, `small_molecules` natural peptides.

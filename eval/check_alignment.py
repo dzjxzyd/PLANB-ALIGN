@@ -38,6 +38,10 @@ r = [json.loads((C / f / "esm__antimicrobial_E_coli_mic__1.json").read_text())["
 o = [json.loads((C / f / "ESM2-8M/antimicrobial_E_coli_mic__1.json").read_text())["test"]["mae"] for f in ("own_det", "rep_own_a", "rep_own_b")]
 L.append(f"\nThe same run repeated in deterministic mode, with TF32 (antimicrobial_E_coli_mic, split 1): official {r}, own {o}. Same number to the last digit = same computation; "
          "now and then a run still leaves the common path, with either code.")
+r = [json.loads((C / f / "esm__antimicrobial_E_coli_mic__4.json").read_text())["test"]["mae"] for f in ("official_fp32", "rep_official_fp32_a", "rep_official_fp32_b")]
+o = [json.loads((C / f / "ESM2-8M/antimicrobial_E_coli_mic__4.json").read_text())["test"]["mae"] for f in ("own_fp32", "rep_own_fp32_a", "rep_own_fp32_b")]
+L.append(f"\nThe one split outside the limit in FP32 (antimicrobial_E_coli_mic, split 4), three runs each: official {[round(v, 4) for v in r]}, own {[round(v, 4) for v in o]}. "
+         f"The official runner differs from itself by up to {max(r) - min(r):.4f} there, more than the two codes differ.")
 if (C / "prec_fp32/B0/hemolytic__4.json").exists() and (C / "prec_bf16/B0/hemolytic__4.json").exists():
     a, b = five("prec_bf16/B0", "hemolytic__{}.json"), five("prec_fp32/B0", "hemolytic__{}.json")
     c = five("prec_fp32_true/B0", "hemolytic__{}.json")
