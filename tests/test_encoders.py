@@ -110,3 +110,21 @@ def test_pepbert_matches_readme():
             ids = torch.tensor([[raw.token_to_id("[SOS]"), *raw.encode(s).ids, raw.token_to_id("[EOS]")]]).cuda()
             ref = model.encode(ids, torch.ones((1, 1, 1, ids.size(1)), dtype=torch.int64).cuda())[:, 1:-1].mean(1)[0].cpu()
             assert (ref - g.float()).abs().max() < 2e-3
+
+
+def test_token_cache():
+    """the cache of the evaluation returns what direct tokenisation returns, for rows asked in any order and for every SMILES model"""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
+    import run_bench as R
+    x = pd.read_csv(BENCH / "nc-antifungal/smiles.csv")["feature"].tolist()[:60]
+    tok = smiles_tokenizer.load_tokenizer()
+    calls = []
+
+    def tokenize(s):
+        calls.append(len(s))
+        return smiles_tokenizer.tokenize(tok, [R.M.canonical(v) for v in s])
+    direct = tokenize(x)
+    a = R.tokens("B0", "nc-antifungal", x, range(0, 40), tokenize)
+    b = R.tokens("B1", "nc-antifungal", x, range(59, 19, -1), tokenize)
+    assert a == {i: direct[i] for i in range(40)} and b == {i: direct[i] for i in range(20, 60)}
+    assert calls == [60, 40, 20]  # rows 20 to 39 were not tokenised again

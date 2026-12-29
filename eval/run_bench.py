@@ -73,6 +73,17 @@ def load(dataset, column, fold):
     return x, y, split
 
 
+TOKENS = {}  # token ids kept between the runs of one process: tokenising the large sets takes minutes
+
+
+def tokens(tag, dataset, x, rows, tokenize):
+    """{row: token ids}; every model that reads SMILES uses the same tokenizer, a model that reads letters has its own"""
+    have = TOKENS.setdefault(("smiles" if M.input_column(tag) == "smiles" else tag, dataset), {})
+    new = [i for i in rows if i not in have]
+    have.update(zip(new, tokenize([x[i] for i in new])))
+    return {i: have[i] for i in rows}
+
+
 def run(tag, dataset, fold, precision, lr, protocol, out, shift=0):
     seed, reg = 42 + fold + shift, is_regression(dataset)
     assert precision != "fp32" or not torch.backends.cuda.matmul.allow_tf32, "TF32 is on: source scripts/env.sh"
@@ -83,7 +94,7 @@ def run(tag, dataset, fold, precision, lr, protocol, out, shift=0):
     set_seed(seed)
     model, tokenize, pad = M.build(tag, reg)
     used = sorted({i for part in split.values() for i in part})
-    ids = dict(zip(used, tokenize([x[i] for i in used])))
+    ids = tokens(tag, dataset, x, used, tokenize)
     y = [task.encode_label(v) for v in y]
     part = {k: Rows([ids[i] for i in split[k]], [y[i] for i in split[k]]) for k in ("train", "valid", "test")}
     collate, tmp = Collate(pad), Path("/dev/shm/planb_eval") / f"{tag.replace('/', '_')}__{dataset}__{fold}__{os.getpid()}"
