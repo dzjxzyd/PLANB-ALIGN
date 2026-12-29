@@ -142,8 +142,9 @@ if __name__ == "__main__":
     ap.add_argument("--protocol", default="exact")
     ap.add_argument("--out", default="runs", help="folder inside results/")
     ap.add_argument("--seed-shift", type=int, default=0, help="added to the run seed; for repeats of the same splits, which go to another --out folder")
+    ap.add_argument("--analogues", action="store_true", help="models that read letters also get the non-canonical sets, as the natural-analogue sequences of fasta.csv")
     a = ap.parse_args()
-    assert a.seed_shift == 0 or a.out != "runs", "repeats must not mix with the runs of the protocol"
+    assert (a.seed_shift == 0 and not a.analogues) or a.out != "runs", "extra runs must not mix with the runs of the protocol"
     torch.set_num_threads(1)
     if os.environ.get("PLANB_DETERMINISTIC"):  # only for the alignment check
         torch.use_deterministic_algorithms(True)
@@ -151,7 +152,7 @@ if __name__ == "__main__":
     size = {d: sum(1 for _ in open(BENCH / d / "label.csv")) for d in names}
     # PepBERT and ESM2 read letters, so they skip the non-canonical sets; long jobs first, so that parallel workers end together
     jobs = [(m, d, f) for m in a.models for d in sorted(size, key=size.get, reverse=True) for f in a.folds
-            if not (M.input_column(m) == "fasta" and d in NONCANON)]
+            if a.analogues or not (M.input_column(m) == "fasta" and d in NONCANON)]
     for tag, d, f in jobs:
         out = RESULTS / a.out / tag / f"{d}__{f}.json"
         out.parent.mkdir(parents=True, exist_ok=True)

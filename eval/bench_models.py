@@ -1,4 +1,5 @@
 """The models that go through PepBenchmark, each as encoder + pooled vector + the head that ESM2 uses."""
+import json
 import sys
 from pathlib import Path
 
@@ -55,9 +56,9 @@ class EsmPooled(nn.Module):
 
 
 class PepBertPooled(nn.Module):
-    def __init__(self):
+    def __init__(self, pretrained=True):
         super().__init__()
-        self.core = pepbert.load_pepbert()
+        self.core = pepbert.load_pepbert(pretrained)
         self.core.projection_layer = nn.Identity()  # masked-LM output layer, not used here
 
     def forward(self, ids, mask):
@@ -65,9 +66,9 @@ class PepBertPooled(nn.Module):
 
 
 class Clm2Pooled(nn.Module):
-    def __init__(self, folder):
+    def __init__(self, folder, pretrained=True):
         super().__init__()
-        self.core = clm2.load_clm2(folder).compile()
+        self.core = (clm2.load_clm2(folder) if pretrained else clm2.CLM2(json.loads((folder / "config.json").read_text()))).compile()
         self.core.sequence_head = nn.Identity()
 
     def forward(self, ids, mask):
@@ -79,16 +80,17 @@ def canonical(smiles):
     return smiles if m is None else Chem.MolToSmiles(m)
 
 
-SMILES_MODELS = {"B0": CLM2}  # every other tag is a folder in runs/: B1 -> runs/B1/final/encoder
+SMILES_MODELS = {"B0": CLM2, "B0-scratch": CLM2}  # every other tag is a folder in runs/: B1 -> runs/B1/final/encoder
+# "-scratch": the same network with random weights, a control for what pretraining is worth. Both networks start from the authors' own initialisation.
 
 
 def input_column(tag):
-    return "fasta" if tag in ("P", "ESM2-8M") else "smiles"
+    return "fasta" if tag in ("P", "P-scratch", "ESM2-8M") else "smiles"
 
 
 def checkpoint(tag):
     return {"P": "dzjxzyd/PepBERT-large-UniParc:tmodel_17.pt", "ESM2-8M": "facebook/esm2_t6_8M_UR50D",
-            "B0": "aaronfeller/peptideclm-2-mlm-small"}.get(tag, f"runs/{tag}/final/encoder")
+            "B0": "aaronfeller/peptideclm-2-mlm-small", "P-scratch": "random", "B0-scratch": "random"}.get(tag, f"runs/{tag}/final/encoder")
 
 
 def build(tag, regression):
@@ -101,9 +103,9 @@ def build(tag, regression):
         head.load_state_dict(off.classifier.state_dict())
         tok = AutoTokenizer.from_pretrained(HF / "esm2_t6_8M_UR50D")
         return Classifier(EsmPooled(off.esm), off.config.hidden_size, regression, head), lambda x: tok(x, truncation=False)["input_ids"], tok.pad_token_id
-    if tag == "P":
-        return Classifier(PepBertPooled(), pepbert.DIM, regression), pepbert.tokenize, pepbert.PAD
+    if tag in ("P", "P-scratch"):
+        return Classifier(PepBertPooled(tag == "P"), pepbert.DIM, regression), pepbert.tokenize, pepbert.PAD
     folder = SMILES_MODELS.get(tag, RUNS / tag / "final/encoder")
     tok = smiles_tokenizer.load_tokenizer()
-    enc = Clm2Pooled(folder)
+    enc = Clm2Pooled(folder, not tag.endswith("-scratch"))
     return Classifier(enc, enc.core.dim, regression), lambda x: smiles_tokenizer.tokenize(tok, [canonical(s) for s in x]), clm2.PAD

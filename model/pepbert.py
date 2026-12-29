@@ -19,14 +19,15 @@ for _t, _i in _vocab.items():
         TABLE[ord(_t)] = _i
 
 
-def load_pepbert():
+def load_pepbert(pretrained=True):
     spec = importlib.util.spec_from_file_location("pepbert_model", THIRD / "PepBERT-large/model.py")
     mod = importlib.util.module_from_spec(spec)
     sys.modules["pepbert_model"] = mod  # torch.compile looks the module up by name
     spec.loader.exec_module(mod)
     model = mod.build_transformer(src_vocab_size=len(_vocab), src_seq_len=MAX_RESIDUES + 2, d_model=DIM)
-    state = torch.load(PEPBERT / "tmodel_17.pt", map_location="cpu", weights_only=True)["model_state_dict"]
-    model.load_state_dict(state, strict=True)
+    if pretrained:  # otherwise the random start of build_transformer, for the control without pretraining
+        state = torch.load(PEPBERT / "tmodel_17.pt", map_location="cpu", weights_only=True)["model_state_dict"]
+        model.load_state_dict(state, strict=True)
     return model
 
 
