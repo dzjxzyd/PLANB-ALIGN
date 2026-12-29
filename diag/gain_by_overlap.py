@@ -1,8 +1,9 @@
-"""Is the gain of an aligned model limited to test peptides that were in the alignment data? (extra analysis for G1; uses saved predictions)
+"""Is the gain of an aligned model limited to test peptides that were in the alignment data? (extra analysis; uses saved predictions)
 
 Every natural test set is divided into peptides that occur in the UniRef50 pairs used for alignment ("seen") and the others ("new"). AUC inside each
 part, for parts with at least 15 positives and 15 negatives; difference on the same peptides, averaged over all finished runs of a split.
-  python -m diag.gain_by_overlap B1 B0
+  python -m diag.gain_by_overlap B1 B0           the 5 natural classification sets of the quick subset, with the repeated runs
+  python -m diag.gain_by_overlap B1 B0 --all     all 22, only the runs of the protocol; also written to results/gain_by_overlap_<a>_<b>.csv
 """
 import sys
 from pathlib import Path
@@ -12,18 +13,19 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from paths import BENCH, DATA, Q10_NAT_CLS, RESULTS
+from paths import BENCH, DATA, NAT_CLS, Q10_NAT_CLS, RESULTS
 
 a, b = sys.argv[1:3]
+full = "--all" in sys.argv
 pairs = set()
 for f in sorted((DATA / "pairs_raw").rglob("*.parquet")):
     pairs |= set(pd.read_parquet(f, columns=["Reference sequence"])["Reference sequence"])
 print("sequences in the pairs", len(pairs))
 rows = []
-for d in Q10_NAT_CLS:
+for d in NAT_CLS if full else Q10_NAT_CLS:
     seen = pd.read_csv(BENCH / d / "fasta.csv")["feature"].astype(str).isin(pairs).to_numpy()
     for k in range(5):
-        for folder in ("runs", "repeats/r1", "repeats/r2"):
+        for folder in ("runs",) if full else ("runs", "repeats/r1", "repeats/r2"):
             f = [RESULTS / folder / m / f"{d}__{k}.npz" for m in (a, b)]
             if not all(x.exists() for x in f):
                 continue
@@ -41,3 +43,7 @@ g = s.groupby(["part", "dataset"]).agg(splits=("fold", "size"), peptides=("pepti
                                        gain=("gain", "mean"), sd=("gain", lambda v: v.std(ddof=0)), better=("gain", lambda v: int((v > 0).sum())))
 print(g.round(2).to_string())
 print("mean gain over data sets", g.groupby("part")["gain"].mean().round(2).to_dict(), "runs used", len(t) // 2)
+both = [d for d in g.loc["new"].index if d in g.loc["seen"].index]
+print(f"{len(both)} data sets with both parts:", {p: round(g.loc[p].loc[both, "gain"].mean(), 2) for p in ("seen", "new")}, "| sets better:", {p: f'{int((g.loc[p]["gain"] > 0).sum())}/{len(g.loc[p])}' for p in ("seen", "new")})
+if full:
+    g.reset_index().to_csv(RESULTS / f"gain_by_overlap_{a}_{b}.csv", index=False)

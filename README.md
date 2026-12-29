@@ -12,7 +12,7 @@ frozen PepBERT-large (`dzjxzyd/PepBERT-large-UniParc`, letters) gives for the sa
 | `model/` | `clm2.py` (PeptideCLM-2, same weights and maths as published, faster), `pepbert.py`, `align.py` (projection heads, temperature, loss) |
 | `train/` | `batches.py` (CPU side of a step), `train_align.py` |
 | `diag/` | `prepare_diag.py`, `diagnostics.py` (E1 to E4), `modification_probe.py` (two extra diagnostics) |
-| `eval/` | `run_bench.py` (fine-tuning), `probe.py` (row B-X), `collect.py` (long table, summary, paired comparisons), `check_*.py` (alignment checks) |
+| `eval/` | `run_bench.py` (fine-tuning), `probe.py` (row B-X), `collect.py` (long table, summary, paired comparisons), `final_tables.py` (tables in the paper's layout; `paper_baselines.csv` holds the paper's numbers), `check_*.py` (alignment checks) |
 | `configs/` | one file per run: `B1`, `B1-noRet`, `B1-noHard` |
 | `scripts/` | `chain.sh` (everything up to decision point G1), `bench.sh`, `env.sh` (switches TF32 off), `fp32_checks.sh` (alignment checks and P row in real FP32), `repeats.sh`, `pull_results.sh` (run on Sonic) |
 | `tests/` | encoders against the published models, mutants and modified peptides, the rule that keeps benchmark molecules out of training |
@@ -20,7 +20,7 @@ frozen PepBERT-large (`dzjxzyd/PepBERT-large-UniParc`, letters) gives for the sa
 ## Rebuild from nothing
 
 The machine needs `/workspace/planb` with `third_party/` (PepBenchmark `2fdb732`, PepBERT-large `9a64450`, PeptideCLM-2 `6b9708d`, HELM-BERT `790c35e`),
-`hf/` (the three published models), `data/PepBenchData`, `data/pairs_raw`, `data/uniparc` and a Python 3.11 environment `venv/`
+`hf/` (the three published models; PeptideCLM-2 at Hugging Face revision `7fe899df4d9753224aefa955ed0cf859d181e693`), `data/PepBenchData`, `data/pairs_raw`, `data/uniparc` and a Python 3.11 environment `venv/`
 (versions in `results-PLANB-ALIGN/logs/pip_freeze.txt`). Another root folder can be set with `PLANB_ROOT`. Then, inside `code/`:
 
 ```
@@ -28,7 +28,9 @@ python data/fetch_columns.py lipids; python data/fetch_columns.py small_molecule
 python data/prepare_pairs.py; python data/embed_pairs.py; python data/prepare_retention.py; python diag/prepare_diag.py
 python -m pytest tests
 scripts/run_official_checks.sh; scripts/fp32_checks.sh; python eval/check_alignment.py   # check_alignment.py also reads the first round, which ran with TF32
-scripts/chain.sh
+scripts/chain.sh                                                                         # up to decision point G1
+scripts/bench.sh s2 3 --models B0 B1 B1-noRet --datasets all --precision bf16; DET=1 scripts/bench.sh p2 2 --models P --datasets natural --precision fp32   # stage 2
+python eval/collect.py; python -m eval.final_tables
 ```
 
 A training run that was interrupted continues from its last checkpoint when the same command is given again. The content of a batch depends only on
