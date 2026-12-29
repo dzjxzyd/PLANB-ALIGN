@@ -42,10 +42,14 @@ the seed and the step number.
 `model_tag`: `P`, `B0`, `B1`, `B1-noRet`, `B-X` (probes on frozen vectors, `input_mode` says fitted on what and tested on what, `protocol` is `probe`)
 and `rule` (any modification means positive; `input_mode` `rule`). `results/runs/<model>/<data set>__<split>.npz` keeps labels and predictions of every run.
 
+`final_report.md` (Chinese) answers the plan's questions Q1 to Q3; `final_tables.md` has every data set in the layout of the paper's tables 2, 3 and 4, the
+paired comparisons and B-X; `G1_report.md` has the diagnostics E1 to E4 and the overlap with pretraining data. Extra analyses: `diag/gain_vs_gap.py` (which data
+sets gain), `diag/gain_by_overlap.py` (test peptides inside and outside the alignment data), `eval/repeats.py` (three runs per split on the quick subset).
+
 ## Things to know
 
 - The NVIDIA container sets `TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=1`, so "FP32" is silently reduced precision unless `scripts/env.sh` is sourced. `run_bench.py` and
-  `check_official.py` now stop in that case. The runs of B0, B1 and B1-noRet in Q10 are bf16 with a TF32 head; the effect of TF32 was at most 0.014 AUC in 25 runs of P.
+  `check_official.py` now stop in that case. The runs of B0, B1 and B1-noRet in Q10 are bf16 with a TF32 head, those of the other 21 data sets bf16 with an FP32 head; the effect of TF32 was at most 0.014 AUC in 25 runs of P.
 - Random SMILES must be written from a molecule that was read from SMILES. Straight from `Chem.MolFromSequence`, RDKit 2025.9.6 gets a stereocentre
   wrong in more than 10 % of the random spellings; the canonical spelling is right.
 - In the PeptideCLM-2 pretraining data two file names are swapped: `peptides` holds PubChem small molecules, `small_molecules` natural peptides.
