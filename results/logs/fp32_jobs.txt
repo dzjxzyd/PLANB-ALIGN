@@ -1,0 +1,15 @@
+antiviral 1
+antimicrobial_E_coli_mic 1
+nonfouling 1
+antiviral 3
+antimicrobial_E_coli_mic 3
+nonfouling 3
+antiviral 0
+antimicrobial_E_coli_mic 0
+nonfouling 0
+antiviral 2
+antimicrobial_E_coli_mic 2
+nonfouling 2
+antiviral 4
+antimicrobial_E_coli_mic 4
+nonfouling 4

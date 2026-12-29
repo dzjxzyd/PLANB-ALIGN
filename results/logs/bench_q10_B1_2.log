@@ -1,0 +1,25 @@
+[done] B1 antiviral 0 0.8379 96s 6 epochs
+[done] B1 antiviral 3 0.8503 98s 7 epochs
+[done] B1 nonfouling 0 0.7866 89s 6 epochs
+[done] B1 nonfouling 1 0.7636 63s 8 epochs
+[done] B1 nonfouling 3 0.7660 32s 6 epochs
+[done] B1 nc-cpp_pampa 0 0.6316 87s 17 epochs
+[done] B1 nc-cpp_pampa 3 0.6949 36s 7 epochs
+[done] B1 nc-cpp_pampa 4 0.6267 72s 11 epochs
+[done] B1 antiparasitic 2 0.8811 74s 7 epochs
+[done] B1 antiparasitic 3 0.9002 76s 7 epochs
+[done] B1 hemolytic 0 0.8125 43s 8 epochs
+[done] B1 hemolytic 2 0.8250 51s 9 epochs
+[done] B1 hemolytic 4 0.8429 59s 9 epochs
+[done] B1 toxicity 1 0.6948 65s 8 epochs
+[done] B1 toxicity 4 0.7513 65s 8 epochs
+[done] B1 nc-hemolytic 1 0.9549 30s 7 epochs
+[done] B1 nc-hemolytic 3 0.9646 34s 8 epochs
+[done] B1 antimicrobial_E_coli_mic 0 0.5988 29s 7 epochs
+[done] B1 antimicrobial_E_coli_mic 2 0.5114 44s 10 epochs
+[done] B1 antimicrobial_E_coli_mic 4 0.5727 46s 11 epochs
+[done] B1 hemolytic_hc50 2 0.4533 22s 9 epochs
+[done] B1 hemolytic_hc50 4 0.4474 19s 8 epochs
+[done] B1 nc-antibacterial 1 0.9638 21s 11 epochs
+[done] B1 nc-antibacterial 3 0.9300 17s 9 epochs
+[worker finished]

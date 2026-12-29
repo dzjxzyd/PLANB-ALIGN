@@ -1,0 +1,11 @@
+[done] P nc-cpp_pampa 0 0.6556 18s 8 epochs
+[done] P nc-cpp_pampa 1 0.5640 40s 14 epochs
+[done] P nc-cpp_pampa 2 0.5793 45s 16 epochs
+[done] P nc-cpp_pampa 3 0.6515 27s 9 epochs
+[done] P nc-cpp_pampa 4 0.6414 24s 8 epochs
+[done] P-scratch nc-cpp_pampa 0 0.6680 26s 8 epochs
+[done] P-scratch nc-cpp_pampa 1 0.6188 58s 12 epochs
+[done] P-scratch nc-cpp_pampa 2 0.6570 57s 12 epochs
+[done] P-scratch nc-cpp_pampa 3 0.6464 31s 9 epochs
+[done] P-scratch nc-cpp_pampa 4 0.6921 29s 8 epochs
+[worker finished]

@@ -1,8 +1,32 @@
 # Plan B: aligning a SMILES encoder with a sequence encoder
 
 PeptideCLM-2 (`aaronfeller/peptideclm-2-mlm-small`, SMILES) is trained so that its vector of a natural peptide points to the vector that the
-frozen PepBERT-large (`dzjxzyd/PepBERT-large-UniParc`, letters) gives for the same peptide. Specification: `peptide-lm-v3-plan-b.md` and
-`peptide-lm-v3-eval.md` (28 December 2026). Results: `../results-PLANB-ALIGN`.
+frozen PepBERT-large (`dzjxzyd/PepBERT-large-UniParc`, letters) gives for the same peptide. Specification: `spec/peptide-lm-v3-plan-b.md` and
+`spec/peptide-lm-v3-eval.md` (28 December 2026). Everything that was measured is in `results/`; the reports are in Chinese:
+`results/final_report.md` (one to two pages), `results/premise_check.md` (was the idea right?), `results/G1_report.md` (half-way report).
+
+## Results
+
+PepBenchmark (ICLR 2026, arXiv 2604.10531), 31 data sets, five splits each, 595 fine-tuning runs. ROC-AUC times 100, higher is better; MAE, lower is better.
+Rows marked "paper" are copied from the paper.
+
+| model | input | 22 natural classification sets, AUC | 4 natural regression sets, MAE | 4 modified-peptide classification sets, AUC | nc-cpp_pampa, MAE |
+|---|---|---|---|---|---|
+| B0: PeptideCLM-2 as published | SMILES | 77.3 | 0.530 | 95.3 | 0.658 |
+| **B1: aligned with PepBERT** | SMILES | 79.1 | 0.525 | 95.6 | 0.653 |
+| B1-noRet: aligned, without the retention loss | SMILES | 79.4 | 0.522 | 96.0 | 0.628 |
+| P: PepBERT-large | letters | 80.8 | 0.512 | | |
+| random forest on ECFP6 (paper) | fingerprint | 79.2 | 0.555 | 95.9 | 0.649 |
+| ESM2-8M (paper) | letters | 80.3 | 0.503 | | |
+| ChemBERTa (paper) | SMILES | 73.2 | 0.562 | 89.1 | 0.712 |
+
+1. **Alignment closes about half of the gap** between the SMILES model and PepBERT on natural peptides (+1.8±0.4 AUC, 19 of 22 data sets), mostly on small data sets.
+2. **Modified peptides neither lose nor clearly gain**, and the vectors of the two encoders are not interchangeable (a probe loses 7 to 8 AUC when it is moved to the other encoder).
+3. **The knowledge is useful for modified peptides, but SMILES is the wrong way to pass it on.** PepBERT that simply reads the natural-analogue sequence of a modified peptide
+   reaches MAE 0.606 on `nc-cpp_pampa` (three seeds per split), better than the random forest (0.647), B0 (0.671), B1 (0.658) and B1-noRet (0.630), all of which see the modifications.
+   Without pretraining the same network gets 0.655. Any new model for modified peptides should beat 0.606 first.
+4. **The four modified-peptide classification sets cannot rank models.** A C-terminal amide alone gives an AUC of about 85 to 90, and `fasta.csv` of these sets gives the label away
+   (the amide is written as a final `X` for positives only).
 
 ## Folders
 
@@ -11,17 +35,17 @@ frozen PepBERT-large (`dzjxzyd/PepBERT-large-UniParc`, letters) gives for the sa
 | `data/` | `fetch_columns.py` (SMILES column of the PeptideCLM-2 pretraining data), `prepare_pairs.py`, `embed_pairs.py`, `prepare_retention.py`, `overlap.py`, checks |
 | `model/` | `clm2.py` (PeptideCLM-2, same weights and maths as published, faster), `pepbert.py`, `align.py` (projection heads, temperature, loss) |
 | `train/` | `batches.py` (CPU side of a step), `train_align.py` |
-| `diag/` | `prepare_diag.py`, `diagnostics.py` (E1 to E4), `modification_probe.py` (two extra diagnostics) |
+| `diag/` | `prepare_diag.py`, `diagnostics.py` (E1 to E4), `modification_probe.py`, and the extra analyses named under "Result files" |
 | `eval/` | `run_bench.py` (fine-tuning), `probe.py` (row B-X), `collect.py` (long table, summary, paired comparisons), `final_tables.py` (tables in the paper's layout; `paper_baselines.csv` holds the paper's numbers), `check_*.py` (alignment checks) |
 | `configs/` | one file per run: `B1`, `B1-noRet`, `B1-noHard` |
-| `scripts/` | `chain.sh` (everything up to decision point G1), `bench.sh`, `env.sh` (switches TF32 off), `fp32_checks.sh` (alignment checks and P row in real FP32), `repeats.sh`, `pull_results.sh` (run on Sonic) |
+| `scripts/` | `chain.sh` (everything up to decision point G1), `bench.sh`, `env.sh` (switches TF32 off), `fp32_checks.sh` (alignment checks and P row in real FP32), `repeats.sh`, `premise.sh` (controls for modified peptides), `pull_results.sh` and `collect_for_git.sh` (run on Sonic) |
 | `tests/` | encoders against the published models, mutants and modified peptides, the rule that keeps benchmark molecules out of training |
 
 ## Rebuild from nothing
 
 The machine needs `/workspace/planb` with `third_party/` (PepBenchmark `2fdb732`, PepBERT-large `9a64450`, PeptideCLM-2 `6b9708d`, HELM-BERT `790c35e`),
 `hf/` (the three published models; PeptideCLM-2 at Hugging Face revision `7fe899df4d9753224aefa955ed0cf859d181e693`), `data/PepBenchData`, `data/pairs_raw`, `data/uniparc` and a Python 3.11 environment `venv/`
-(versions in `results-PLANB-ALIGN/logs/pip_freeze.txt`). Another root folder can be set with `PLANB_ROOT`. Then, inside `code/`:
+(versions in `results/logs/pip_freeze.txt`). Another root folder can be set with `PLANB_ROOT`. Then, inside `code/`:
 
 ```
 python data/fetch_columns.py lipids; python data/fetch_columns.py small_molecules; python data/fetch_columns.py peptides
@@ -44,7 +68,11 @@ and `rule` (any modification means positive; `input_mode` `rule`). `results/runs
 
 `final_report.md` (Chinese) answers the plan's questions Q1 to Q3; `final_tables.md` has every data set in the layout of the paper's tables 2, 3 and 4, the
 paired comparisons and B-X; `G1_report.md` has the diagnostics E1 to E4 and the overlap with pretraining data. Extra analyses: `diag/gain_vs_gap.py` (which data
-sets gain), `diag/gain_by_overlap.py` (test peptides inside and outside the alignment data), `eval/repeats.py` (three runs per split on the quick subset).
+sets gain), `diag/gain_by_overlap.py` (test peptides inside and outside the alignment data), `eval/repeats.py` (three runs per split on the quick subset),
+`diag/modified_premise.py` and `diag/modified_retrieval.py` (`premise_check.md`).
+
+**Not in this repository:** the weights (127 MB per model, more than GitHub takes in one file) and the prepared alignment data (can be rebuilt).
+PepBenchmark has no licence, and the `.npz` files hold its labels, so keep the repository private or remove them before making it public.
 
 ## Things to know
 

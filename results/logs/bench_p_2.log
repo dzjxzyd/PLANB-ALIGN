@@ -1,0 +1,19 @@
+[done] P antiviral 1 0.8386 28s 6 epochs
+[done] P antiviral 2 0.8525 50s 7 epochs
+[done] P antiviral 4 0.8471 60s 7 epochs
+[done] P nonfouling 2 0.7751 35s 7 epochs
+[done] P nonfouling 4 0.7821 33s 7 epochs
+[done] P antiparasitic 1 0.9162 52s 7 epochs
+[done] P antiparasitic 3 0.9149 67s 7 epochs
+[done] P hemolytic 0 0.8251 19s 8 epochs
+[done] P hemolytic 1 0.8332 16s 7 epochs
+[done] P hemolytic 3 0.8570 17s 7 epochs
+[done] P toxicity 0 0.7307 15s 7 epochs
+[done] P toxicity 2 0.7233 15s 7 epochs
+[done] P toxicity 4 0.7545 16s 7 epochs
+[done] P antimicrobial_E_coli_mic 1 0.5307 18s 10 epochs
+[done] P antimicrobial_E_coli_mic 3 0.5576 15s 8 epochs
+[done] P hemolytic_hc50 0 0.4286 15s 13 epochs
+[done] P hemolytic_hc50 1 0.4161 11s 10 epochs
+[done] P hemolytic_hc50 3 0.4513 12s 11 epochs
+[worker finished]

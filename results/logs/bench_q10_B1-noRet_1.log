@@ -1,0 +1,18 @@
+[done] B1-noRet antiviral 2 0.8587 75s 7 epochs
+[done] B1-noRet antiviral 4 0.8456 34s 6 epochs
+[done] B1-noRet nonfouling 3 0.7675 22s 6 epochs
+[done] B1-noRet nonfouling 4 0.7827 44s 7 epochs
+[done] B1-noRet nc-cpp_pampa 2 0.6211 63s 14 epochs
+[done] B1-noRet antiparasitic 0 0.8895 35s 7 epochs
+[done] B1-noRet antiparasitic 2 0.8837 52s 7 epochs
+[done] B1-noRet hemolytic 0 0.8141 31s 8 epochs
+[done] B1-noRet hemolytic 3 0.8529 28s 8 epochs
+[done] B1-noRet toxicity 1 0.6994 36s 7 epochs
+[done] B1-noRet toxicity 4 0.7559 37s 8 epochs
+[done] B1-noRet nc-hemolytic 2 0.9586 23s 8 epochs
+[done] B1-noRet antimicrobial_E_coli_mic 0 0.5350 27s 10 epochs
+[done] B1-noRet antimicrobial_E_coli_mic 4 0.5634 37s 13 epochs
+[done] B1-noRet hemolytic_hc50 2 0.4527 14s 8 epochs
+[done] B1-noRet nc-antibacterial 0 0.9596 14s 10 epochs
+[done] B1-noRet nc-antibacterial 3 0.9286 12s 10 epochs
+[worker finished]

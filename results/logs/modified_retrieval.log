@@ -1,0 +1,19 @@
+     run          dataset                  input  molecules  sequences   top1  top10  cos_own  cos_random
+      B1     nc-cpp_pampa natural linear peptide       5025       1033 36.358 83.483    0.808       0.444
+      B1     nc-cpp_pampa       modified peptide       5025       1033 10.129 46.209    0.734       0.413
+      B1     nc-cpp_pampa  of these, macrocycles       5022       1033 10.115 46.217    0.734       0.413
+      B1     nc-hemolytic natural linear peptide       3719       3571 69.078 92.122    0.846       0.145
+      B1     nc-hemolytic       modified peptide       3716       3571 27.314 54.333    0.672       0.139
+      B1     nc-hemolytic  of these, macrocycles        470       3571 17.660 45.957    0.638       0.125
+      B1 nc-antibacterial natural linear peptide       1569       1525 74.315 93.881    0.839       0.159
+      B1 nc-antibacterial       modified peptide       1566       1525 32.759 59.962    0.671       0.149
+      B1 nc-antibacterial  of these, macrocycles        197       1525 17.259 46.193    0.621       0.140
+B1-noRet     nc-cpp_pampa natural linear peptide       5025       1033 34.229 78.667    0.811       0.451
+B1-noRet     nc-cpp_pampa       modified peptide       5025       1033 14.328 38.408    0.740       0.442
+B1-noRet     nc-cpp_pampa  of these, macrocycles       5022       1033 14.317 38.411    0.740       0.442
+B1-noRet     nc-hemolytic natural linear peptide       3719       3571 68.997 91.046    0.851       0.145
+B1-noRet     nc-hemolytic       modified peptide       3716       3571 27.395 52.637    0.671       0.138
+B1-noRet     nc-hemolytic  of these, macrocycles        470       3571 17.234 43.617    0.637       0.133
+B1-noRet nc-antibacterial natural linear peptide       1569       1525 73.741 93.244    0.843       0.160
+B1-noRet nc-antibacterial       modified peptide       1566       1525 32.248 58.685    0.668       0.149
+B1-noRet nc-antibacterial  of these, macrocycles        197       1525 16.244 43.655    0.617       0.152

@@ -1,0 +1,4 @@
+[done] ESM2-8M antiviral 3 0.8434 65s 6 epochs
+[done] ESM2-8M nonfouling 1 0.7654 31s 8 epochs
+[done] ESM2-8M antimicrobial_E_coli_mic 3 0.5487 51s 11 epochs
+[worker finished]

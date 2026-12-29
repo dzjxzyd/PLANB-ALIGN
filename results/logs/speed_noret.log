@@ -1,0 +1,6 @@
+/workspace/planb/code/train/train_align.py:130: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  row = {"step": done, "epoch": round(done * cfg["batch"] / n_train, 3), **{k: round(v, 5) for k, v in m.items()}, "tau": round(float(heads.log_tau.exp()), 5),
+{'step': 200, 'epoch': 0.026, 'loss_s2a': 4.16007, 'loss_a2s': 3.93273, 'acc_s2a': 0.24885, 'acc_a2s': 0.26121, 'acc_s2a_with_mutants': 0.06021, 'loss': 4.0464, 'loss_clip': 4.0464, 'grad_norm': 4.3933, 'tau': 0.06958, 'lr': 5e-06, 'steps_per_s': 3.31, 'tokens_per_s': 199372, 'waiting_for_data': 0.036, 'gpu_gb': 17.4, 'time': '17:23:08'}
+{'step': 400, 'epoch': 0.053, 'loss_s2a': 1.74583, 'loss_a2s': 0.66482, 'acc_s2a': 0.90787, 'acc_a2s': 0.94221, 'acc_s2a_with_mutants': 0.30492, 'loss': 1.20533, 'loss_clip': 1.20533, 'grad_norm': 5.68905, 'tau': 0.06837, 'lr': 1e-05, 'steps_per_s': 4.37, 'tokens_per_s': 263013, 'waiting_for_data': 0.001, 'gpu_gb': 17.4, 'time': '17:23:54'}
+finished

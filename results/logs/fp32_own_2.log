@@ -1,0 +1,32 @@
+[done] P antiviral 0 0.8748 82s 7 epochs
+[done] P antiviral 3 0.8672 71s 7 epochs
+[done] P nonfouling 0 0.7979 43s 6 epochs
+[done] P nonfouling 1 0.7620 55s 7 epochs
+[done] P nonfouling 3 0.7678 41s 6 epochs
+[done] P antiparasitic 0 0.9063 48s 7 epochs
+[done] P antiparasitic 2 0.8762 47s 6 epochs
+[done] P antiparasitic 4 0.9165 56s 7 epochs
+[done] P hemolytic 1 0.8331 40s 7 epochs
+[done] P hemolytic 3 0.8570 26s 7 epochs
+[done] P toxicity 0 0.7307 16s 7 epochs
+[done] P toxicity 2 0.7234 24s 7 epochs
+[done] P toxicity 4 0.7545 24s 7 epochs
+[done] P antimicrobial_E_coli_mic 1 0.5307 20s 10 epochs
+[done] P antimicrobial_E_coli_mic 3 0.5576 30s 8 epochs
+[done] P hemolytic_hc50 0 0.4287 20s 13 epochs
+[done] P hemolytic_hc50 1 0.4163 20s 10 epochs
+[done] P hemolytic_hc50 3 0.4513 17s 11 epochs
+[worker finished]
+[done] ESM2-8M antiviral 0 0.8575 56s 7 epochs
+[done] ESM2-8M antiviral 2 0.8718 64s 8 epochs
+[done] ESM2-8M nonfouling 0 0.7927 52s 8 epochs
+[done] ESM2-8M nonfouling 1 0.7594 40s 9 epochs
+[done] ESM2-8M nonfouling 3 0.7631 27s 6 epochs
+[done] ESM2-8M antimicrobial_E_coli_mic 0 0.5589 32s 9 epochs
+[done] ESM2-8M antimicrobial_E_coli_mic 2 0.5650 38s 10 epochs
+[done] ESM2-8M antimicrobial_E_coli_mic 4 0.5131 68s 25 epochs
+[worker finished]
+[done] B0 hemolytic 1 0.8427 182s 6 epochs
+[done] B0 hemolytic 2 0.8296 363s 9 epochs
+[done] B0 hemolytic 4 0.8387 157s 9 epochs
+[worker finished]

@@ -1,0 +1,15 @@
+[done] P nc-hemolytic 0 0.9897 30s 9 epochs
+[done] P nc-hemolytic 4 0.9718 26s 8 epochs
+[done] P nc-antimicrobial 2 0.9829 24s 11 epochs
+[done] P nc-antibacterial 0 0.9997 16s 11 epochs
+[done] P nc-antibacterial 1 0.9965 17s 12 epochs
+[done] P nc-antibacterial 4 0.9981 14s 10 epochs
+[done] P nc-antifungal 1 1.0000 19s 50 epochs
+[done] P-scratch nc-hemolytic 0 0.9748 20s 7 epochs
+[done] P-scratch nc-hemolytic 3 0.9725 27s 13 epochs
+[done] P-scratch nc-antimicrobial 1 0.9979 9s 8 epochs
+[done] P-scratch nc-antimicrobial 4 0.9969 14s 17 epochs
+[done] P-scratch nc-antibacterial 3 0.9689 5s 9 epochs
+[done] P-scratch nc-antifungal 0 1.0000 12s 50 epochs
+[done] P-scratch nc-antifungal 2 1.0000 13s 50 epochs
+[worker finished]

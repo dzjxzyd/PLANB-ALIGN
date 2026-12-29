@@ -1,0 +1,258 @@
+model                                     B-X aa_to_aa B-X aa_to_smiles B-X smiles_to_aa B-X smiles_to_smiles B-X:B1-noRet aa_to_aa B-X:B1-noRet aa_to_smiles B-X:B1-noRet smiles_to_aa B-X:B1-noRet smiles_to_smiles           B0           B1     B1-noRet            P      rule
+dataset                                                                                                                                                                                                                                                                            
+nonfouling                                    76.1±1.4         71.9±2.5         72.6±1.2             77.1±0.9              76.1±1.4                  73.1±1.2                  72.4±1.5                      77.0±0.9     77.5±1.0     77.7±1.0     77.7±1.0     77.7±1.2          
+antiviral                                     80.6±1.8         73.2±0.8         73.5±1.0             78.9±1.1              80.4±2.0                  75.2±0.7                  74.4±1.6                      79.0±0.9     84.9±1.6     83.9±1.7     85.1±0.7     85.6±1.3          
+antiparasitic                                 85.5±0.4         76.8±1.3         78.5±1.5             83.6±1.3              85.1±0.7                  77.7±1.2                  78.9±0.9                      82.8±1.2     87.6±0.5     89.3±0.7     89.5±0.9     90.6±1.5          
+hemolytic                                     82.8±1.6         72.1±3.3         70.7±2.7             80.2±2.0              82.8±1.3                  72.4±2.5                  68.2±3.4                      80.8±2.4     82.7±1.6     84.1±2.0     84.3±1.8     84.4±1.3          
+toxicity                                      70.4±2.3         56.2±4.0         59.4±4.0             61.9±2.3              69.0±2.5                  57.2±3.0                  60.3±3.6                      60.8±1.8     67.0±3.4     70.6±3.6     71.7±3.0     72.9±2.2          
+antimicrobial_E_coli_mic                   0.585±0.012      0.619±0.010      1.535±0.150          0.578±0.016           0.588±0.015               0.601±0.016               1.500±0.065                   0.587±0.013  0.553±0.017  0.556±0.029  0.551±0.021  0.539±0.012          
+hemolytic_hc50                             0.481±0.023      0.744±0.050      3.058±0.095          0.483±0.031           0.487±0.029               0.717±0.047               2.117±0.298                   0.501±0.039  0.459±0.015  0.458±0.023  0.444±0.015  0.424±0.017          
+nc-antibacterial                                                                                                                                                                                                          95.3±1.6     93.9±2.3     93.8±2.6               68.9±0.7
+nc-hemolytic                                                                                                                                                                                                              96.0±0.6     96.0±0.8     96.4±0.5               72.3±0.9
+nc-cpp_pampa                                                                                                                                                                                                           0.658±0.020  0.653±0.027  0.628±0.023                       
+ace_inhibitory                                77.5±2.1         76.2±2.4         72.4±2.3             78.4±2.5              76.8±2.1                  76.3±2.2                  72.6±2.5                      78.9±1.3     79.8±1.1     79.5±1.2     80.0±1.2     80.7±1.3          
+allergen                                      82.8±2.2         69.3±4.7         70.1±1.9             76.2±2.8              81.9±1.8                  72.1±2.9                  71.5±2.1                      77.1±3.4     86.6±1.3     86.1±1.7     86.7±2.1     89.0±2.1          
+antiaging                                     54.6±3.9         53.6±4.8         52.0±3.7             56.4±4.7              53.8±4.3                  54.4±2.8                  52.2±3.1                      57.2±4.3     56.9±6.4     61.6±5.5     60.8±4.3     60.9±9.9          
+antibacterial                                 86.9±0.3         79.8±0.8         78.6±1.2             85.3±0.5              86.8±0.6                  79.5±1.2                  75.2±0.7                      85.3±0.5     91.5±0.6     91.8±0.6     91.8±0.5     92.6±0.6          
+anticancer                                    87.3±0.7         79.4±2.3         78.0±0.9             85.7±1.0              87.0±0.5                  79.2±2.1                  77.6±0.8                      85.6±1.0     90.3±1.6     90.9±0.8     91.0±0.9     91.7±0.4          
+antidiabetic                                  69.3±4.2         57.0±1.7         62.4±2.3             67.2±3.0              70.0±4.1                  58.3±2.4                  61.4±1.9                      67.9±2.9     70.1±2.0     71.8±3.1     72.2±2.5     72.5±3.0          
+antifungal                                    87.1±0.8         78.0±1.9         78.1±1.0             84.4±1.1              87.0±0.7                  79.8±2.3                  77.2±0.7                      84.4±1.0     88.6±1.3     89.7±1.8     89.8±1.7     90.7±1.1          
+antiinflamatory                               74.5±1.5         64.3±3.3         68.5±1.9             72.1±1.7              74.2±1.6                  64.5±2.1                  66.7±1.9                      71.8±1.6     75.2±1.6     75.7±1.9     75.6±1.6     78.0±1.9          
+antimicrobial                                 85.6±0.7         78.3±0.4         74.1±1.0             84.2±0.3              85.7±0.7                  77.8±0.8                  72.7±0.8                      84.2±0.4     91.1±0.3     91.3±0.5     91.2±0.5     92.2±0.5          
+antioxidant                                   63.8±4.1         57.0±1.5         57.5±1.8             64.5±2.4              65.6±3.8                  57.0±2.3                  57.1±2.5                      64.0±0.9     64.1±6.0     64.5±3.1     66.6±2.9     66.7±1.2          
+bbp                                           62.7±6.8         66.1±3.5         58.2±5.4             62.6±6.9              59.5±7.9                  64.8±6.0                  58.0±6.1                      64.8±6.9     60.4±3.3     64.4±7.2     63.6±6.9     64.4±6.7          
+cpp                                           79.0±2.2         71.7±3.9         69.2±4.4             75.3±4.2              78.9±2.3                  72.3±4.3                  66.7±4.6                      75.8±4.1     77.8±4.0     80.4±2.9     80.0±3.9     83.4±2.7          
+dppiv_inhibitors                              72.4±2.3         56.1±7.0         56.6±5.6             71.2±2.8              74.7±3.6                  57.3±7.4                  59.3±6.2                      73.7±3.2     75.4±3.2     77.5±2.0     76.2±1.8     78.4±2.1          
+neuropeptide                                  77.3±0.7         68.1±1.3         66.1±1.8             78.0±2.4              77.3±1.0                  67.7±1.7                  67.4±2.5                      77.7±2.5     85.1±2.5     85.6±1.7     85.7±1.7     85.0±2.0          
+neurotoxin                                    65.6±4.3         59.9±2.0         59.0±3.7             60.7±3.0              65.4±4.3                  59.8±4.0                  58.8±3.6                      60.0±3.2     61.5±4.3     67.3±3.2     67.6±3.4     69.3±3.5          
+quorum_sensing                                78.8±1.9         64.9±8.3         54.4±6.4            69.4±12.0              77.7±2.8                  65.2±9.0                  56.1±6.6                      72.9±8.3     72.2±7.5     79.1±8.3     82.8±5.3     91.2±1.3          
+ttca                                          73.0±5.3         63.6±4.8         65.0±3.9             69.1±4.6              73.3±4.7                  64.0±6.1                  65.5±3.7                      69.0±5.2     73.8±3.5     77.5±3.4     76.5±4.0     79.6±3.9          
+antimicrobial_P_aeruginosa_mic             0.538±0.020      0.537±0.031      1.031±0.192          0.536±0.018           0.541±0.018               0.556±0.031               1.015±0.169                   0.542±0.020  0.516±0.033  0.514±0.026  0.509±0.027  0.510±0.033          
+antimicrobial_S_aureus_mic                 0.626±0.032      0.682±0.078      1.426±0.323          0.603±0.007           0.626±0.028               0.665±0.045               1.486±0.323                   0.604±0.008  0.591±0.015  0.574±0.026  0.584±0.024  0.574±0.013          
+nc-antifungal                                                                                                                                                                                                             92.7±3.8     94.6±2.5     95.7±1.6               71.2±5.2
+nc-antimicrobial                                                                                                                                                                                                          97.4±1.2     98.0±0.9     97.9±1.0               72.5±2.2
+mean, 22 natural classification                   76.1             67.9             67.0                 73.7                  75.9                      68.4                      66.8                          74.1         77.3         79.1         79.4         80.8          
+mean, 4 natural regression                       0.558            0.646            1.763                0.550                 0.560                     0.635                     1.529                         0.559        0.530        0.525        0.522        0.512          
+mean, 4 non-canonical classification                                                                                                                                                                                          95.3         95.6         96.0                   71.2
+mean, Q10: 5 natural classification               79.1             70.0             70.9                 76.3                  78.7                      71.1                      70.8                          76.1         79.9         81.1         81.7         82.3          
+mean, Q10: 2 natural regression                  0.533            0.682            2.297                0.530                 0.537                     0.659                     1.809                         0.544        0.506        0.507        0.498        0.481          
+mean, Q10: 2 non-canonical classification                                                                                                                                                                                     95.6         94.9         95.1                   70.6
+
+B1 minus B0
+                                         what  difference  sd over seeds  seeds better sets better                         verdict
+0                              ace_inhibitory      -0.228          0.661           3.0         NaN                             NaN
+1                                    allergen      -0.527          1.556           1.0         NaN                             NaN
+2                                   antiaging       4.700          3.983           4.0         NaN                             NaN
+3                               antibacterial       0.304          0.504           3.0         NaN                             NaN
+4                                  anticancer       0.548          1.305           3.0         NaN                             NaN
+5                                antidiabetic       1.679          2.796           4.0         NaN                             NaN
+6                                  antifungal       1.088          1.042           4.0         NaN                             NaN
+7                             antiinflamatory       0.527          2.376           2.0         NaN                             NaN
+8                               antimicrobial       0.120          0.285           3.0         NaN                             NaN
+9                    antimicrobial_E_coli_mic       0.003          0.044           3.0         NaN                             NaN
+10             antimicrobial_P_aeruginosa_mic      -0.002          0.018           4.0         NaN                             NaN
+11                 antimicrobial_S_aureus_mic      -0.017          0.026           4.0         NaN                             NaN
+12                                antioxidant       0.410          4.446           2.0         NaN                             NaN
+13                              antiparasitic       1.702          0.357           5.0         NaN                             NaN
+14                                  antiviral      -1.043          1.671           2.0         NaN                             NaN
+15                                        bbp       3.963          4.104           4.0         NaN                             NaN
+16                                        cpp       2.545          2.902           4.0         NaN                             NaN
+17                           dppiv_inhibitors       2.034          2.881           4.0         NaN                             NaN
+18                                  hemolytic       1.426          1.413           5.0         NaN                             NaN
+19                             hemolytic_hc50      -0.001          0.009           4.0         NaN                             NaN
+20                           nc-antibacterial      -1.385          2.674           1.0         NaN                             NaN
+21                              nc-antifungal       1.908          4.388           4.0         NaN                             NaN
+22                           nc-antimicrobial       0.579          0.602           4.0         NaN                             NaN
+23                               nc-cpp_pampa      -0.005          0.043           3.0         NaN                             NaN
+24                               nc-hemolytic      -0.018          0.659           3.0         NaN                             NaN
+25                               neuropeptide       0.518          1.751           2.0         NaN                             NaN
+26                                 neurotoxin       5.720          4.525           5.0         NaN                             NaN
+27                                 nonfouling       0.215          0.443           4.0         NaN                             NaN
+28                             quorum_sensing       6.931          7.339           4.0         NaN                             NaN
+29                                   toxicity       3.631          1.160           5.0         NaN                             NaN
+30                                       ttca       3.704          0.737           5.0         NaN                             NaN
+31            mean, 22 natural classification       1.817          0.394           NaN       19/22                       different
+32                 mean, 4 natural regression      -0.004          0.016           NaN         3/4  no difference that can be told
+33       mean, 4 non-canonical classification       0.271          0.739           NaN         2/4  no difference that can be told
+34        mean, Q10: 5 natural classification       1.186          0.645           NaN         4/5                       different
+35            mean, Q10: 2 natural regression       0.001          0.022           NaN         1/2  no difference that can be told
+36  mean, Q10: 2 non-canonical classification      -0.701          1.514           NaN         0/2                       different
+
+B1-noRet minus B0
+                                         what  difference  sd over seeds  seeds better sets better                         verdict
+0                              ace_inhibitory       0.254          0.972           4.0         NaN                             NaN
+1                                    allergen       0.080          1.441           2.0         NaN                             NaN
+2                                   antiaging       3.917          5.923           4.0         NaN                             NaN
+3                               antibacterial       0.340          0.266           5.0         NaN                             NaN
+4                                  anticancer       0.699          1.029           4.0         NaN                             NaN
+5                                antidiabetic       2.070          2.376           4.0         NaN                             NaN
+6                                  antifungal       1.257          1.071           4.0         NaN                             NaN
+7                             antiinflamatory       0.477          1.766           2.0         NaN                             NaN
+8                               antimicrobial       0.091          0.346           2.0         NaN                             NaN
+9                    antimicrobial_E_coli_mic      -0.002          0.022           2.0         NaN                             NaN
+10             antimicrobial_P_aeruginosa_mic      -0.007          0.016           3.0         NaN                             NaN
+11                 antimicrobial_S_aureus_mic      -0.007          0.020           4.0         NaN                             NaN
+12                                antioxidant       2.484          5.021           3.0         NaN                             NaN
+13                              antiparasitic       1.913          0.633           5.0         NaN                             NaN
+14                                  antiviral       0.163          1.561           3.0         NaN                             NaN
+15                                        bbp       3.181          4.049           3.0         NaN                             NaN
+16                                        cpp       2.169          4.304           3.0         NaN                             NaN
+17                           dppiv_inhibitors       0.760          4.047           4.0         NaN                             NaN
+18                                  hemolytic       1.646          0.992           5.0         NaN                             NaN
+19                             hemolytic_hc50      -0.014          0.004           5.0         NaN                             NaN
+20                           nc-antibacterial      -1.480          2.662           1.0         NaN                             NaN
+21                              nc-antifungal       3.029          2.609           4.0         NaN                             NaN
+22                           nc-antimicrobial       0.564          0.398           5.0         NaN                             NaN
+23                               nc-cpp_pampa      -0.030          0.011           5.0         NaN                             NaN
+24                               nc-hemolytic       0.384          0.326           4.0         NaN                             NaN
+25                               neuropeptide       0.588          1.276           3.0         NaN                             NaN
+26                                 neurotoxin       6.049          6.000           4.0         NaN                             NaN
+27                                 nonfouling       0.236          0.355           4.0         NaN                             NaN
+28                             quorum_sensing      10.608          5.965           5.0         NaN                             NaN
+29                                   toxicity       4.725          1.364           5.0         NaN                             NaN
+30                                       ttca       2.692          1.882           4.0         NaN                             NaN
+31            mean, 22 natural classification       2.109          0.800           NaN       22/22                       different
+32                 mean, 4 natural regression      -0.008          0.005           NaN         4/4  no difference that can be told
+33       mean, 4 non-canonical classification       0.625          0.724           NaN         3/4                       different
+34        mean, Q10: 5 natural classification       1.737          0.557           NaN         5/5                       different
+35            mean, Q10: 2 natural regression      -0.008          0.009           NaN         2/2  no difference that can be told
+36  mean, Q10: 2 non-canonical classification      -0.548          1.305           NaN         1/2  no difference that can be told
+
+B1 minus B1-noRet
+                                         what  difference  sd over seeds  seeds better sets better                         verdict
+0                              ace_inhibitory      -0.483          0.394           0.0         NaN                             NaN
+1                                    allergen      -0.607          0.916           1.0         NaN                             NaN
+2                                   antiaging       0.782          2.884           2.0         NaN                             NaN
+3                               antibacterial      -0.036          0.285           1.0         NaN                             NaN
+4                                  anticancer      -0.151          0.885           2.0         NaN                             NaN
+5                                antidiabetic      -0.391          0.699           2.0         NaN                             NaN
+6                                  antifungal      -0.169          0.285           2.0         NaN                             NaN
+7                             antiinflamatory       0.050          0.902           3.0         NaN                             NaN
+8                               antimicrobial       0.029          0.154           3.0         NaN                             NaN
+9                    antimicrobial_E_coli_mic       0.005          0.034           2.0         NaN                             NaN
+10             antimicrobial_P_aeruginosa_mic       0.005          0.011           2.0         NaN                             NaN
+11                 antimicrobial_S_aureus_mic      -0.010          0.020           3.0         NaN                             NaN
+12                                antioxidant      -2.074          1.239           1.0         NaN                             NaN
+13                              antiparasitic      -0.211          0.364           2.0         NaN                             NaN
+14                                  antiviral      -1.207          1.851           0.0         NaN                             NaN
+15                                        bbp       0.782          1.723           3.0         NaN                             NaN
+16                                        cpp       0.376          2.798           4.0         NaN                             NaN
+17                           dppiv_inhibitors       1.274          3.058           2.0         NaN                             NaN
+18                                  hemolytic      -0.220          1.101           2.0         NaN                             NaN
+19                             hemolytic_hc50       0.014          0.012           0.0         NaN                             NaN
+20                           nc-antibacterial       0.095          0.627           3.0         NaN                             NaN
+21                              nc-antifungal      -1.121          2.545           3.0         NaN                             NaN
+22                           nc-antimicrobial       0.014          0.300           2.0         NaN                             NaN
+23                               nc-cpp_pampa       0.025          0.041           2.0         NaN                             NaN
+24                               nc-hemolytic      -0.402          0.415           1.0         NaN                             NaN
+25                               neuropeptide      -0.069          0.483           2.0         NaN                             NaN
+26                                 neurotoxin      -0.329          1.929           2.0         NaN                             NaN
+27                                 nonfouling      -0.021          0.122           3.0         NaN                             NaN
+28                             quorum_sensing      -3.677         10.133           2.0         NaN                             NaN
+29                                   toxicity      -1.094          0.830           0.0         NaN                             NaN
+30                                       ttca       1.012          1.195           4.0         NaN                             NaN
+31            mean, 22 natural classification      -0.292          0.851           NaN        7/22  no difference that can be told
+32                 mean, 4 natural regression       0.003          0.012           NaN         1/4  no difference that can be told
+33       mean, 4 non-canonical classification      -0.353          0.638           NaN         2/4  no difference that can be told
+34        mean, Q10: 5 natural classification      -0.551          0.352           NaN         0/5                       different
+35            mean, Q10: 2 natural regression       0.009          0.016           NaN         0/2  no difference that can be told
+36  mean, Q10: 2 non-canonical classification      -0.154          0.470           NaN         1/2  no difference that can be told
+
+B1 minus P
+                                   what  difference  sd over seeds  seeds better sets better    verdict
+0                        ace_inhibitory      -1.160          0.545           0.0         NaN        NaN
+1                              allergen      -2.966          2.233           0.0         NaN        NaN
+2                             antiaging       0.762         11.180           3.0         NaN        NaN
+3                         antibacterial      -0.802          0.743           1.0         NaN        NaN
+4                            anticancer      -0.820          0.755           1.0         NaN        NaN
+5                          antidiabetic      -0.647          2.135           1.0         NaN        NaN
+6                            antifungal      -1.022          0.957           1.0         NaN        NaN
+7                       antiinflamatory      -2.363          2.349           1.0         NaN        NaN
+8                         antimicrobial      -0.965          0.614           0.0         NaN        NaN
+9              antimicrobial_E_coli_mic       0.017          0.036           2.0         NaN        NaN
+10       antimicrobial_P_aeruginosa_mic       0.004          0.022           2.0         NaN        NaN
+11           antimicrobial_S_aureus_mic      -0.000          0.017           2.0         NaN        NaN
+12                          antioxidant      -2.169          2.989           2.0         NaN        NaN
+13                        antiparasitic      -1.304          0.930           1.0         NaN        NaN
+14                            antiviral      -1.699          1.548           1.0         NaN        NaN
+15                                  bbp       0.011          6.147           3.0         NaN        NaN
+16                                  cpp      -3.044          1.976           0.0         NaN        NaN
+17                     dppiv_inhibitors      -0.965          4.024           2.0         NaN        NaN
+18                            hemolytic      -0.354          1.769           2.0         NaN        NaN
+19                       hemolytic_hc50       0.034          0.015           0.0         NaN        NaN
+20                         neuropeptide       0.544          1.615           3.0         NaN        NaN
+21                           neurotoxin      -2.046          1.338           0.0         NaN        NaN
+22                           nonfouling      -0.034          0.631           3.0         NaN        NaN
+23                       quorum_sensing     -12.082          7.485           0.0         NaN        NaN
+24                             toxicity      -2.314          2.866           1.0         NaN        NaN
+25                                 ttca      -2.074          1.292           1.0         NaN        NaN
+26      mean, 22 natural classification      -1.705          1.167           NaN        3/22  different
+27           mean, 4 natural regression       0.014          0.008           NaN         1/4  different
+28  mean, Q10: 5 natural classification      -1.141          0.705           NaN         0/5  different
+29      mean, Q10: 2 natural regression       0.026          0.015           NaN         0/2  different
+
+B0 minus P
+                                   what  difference  sd over seeds  seeds better sets better    verdict
+0                        ace_inhibitory      -0.932          0.494           0.0         NaN        NaN
+1                              allergen      -2.440          2.302           1.0         NaN        NaN
+2                             antiaging      -3.937         12.176           2.0         NaN        NaN
+3                         antibacterial      -1.105          0.861           1.0         NaN        NaN
+4                            anticancer      -1.368          1.707           1.0         NaN        NaN
+5                          antidiabetic      -2.326          3.230           1.0         NaN        NaN
+6                            antifungal      -2.110          1.093           0.0         NaN        NaN
+7                       antiinflamatory      -2.889          0.687           0.0         NaN        NaN
+8                         antimicrobial      -1.085          0.603           0.0         NaN        NaN
+9              antimicrobial_E_coli_mic       0.014          0.016           1.0         NaN        NaN
+10       antimicrobial_P_aeruginosa_mic       0.006          0.038           1.0         NaN        NaN
+11           antimicrobial_S_aureus_mic       0.017          0.018           1.0         NaN        NaN
+12                          antioxidant      -2.579          5.025           1.0         NaN        NaN
+13                        antiparasitic      -3.006          1.218           0.0         NaN        NaN
+14                            antiviral      -0.656          1.861           2.0         NaN        NaN
+15                                  bbp      -3.952          6.125           1.0         NaN        NaN
+16                                  cpp      -5.589          2.300           0.0         NaN        NaN
+17                     dppiv_inhibitors      -2.998          4.816           1.0         NaN        NaN
+18                            hemolytic      -1.780          1.819           1.0         NaN        NaN
+19                       hemolytic_hc50       0.035          0.014           0.0         NaN        NaN
+20                         neuropeptide       0.025          1.595           4.0         NaN        NaN
+21                           neurotoxin      -7.767          5.594           0.0         NaN        NaN
+22                           nonfouling      -0.249          0.625           2.0         NaN        NaN
+23                       quorum_sensing     -19.012          7.497           0.0         NaN        NaN
+24                             toxicity      -5.944          3.017           0.0         NaN        NaN
+25                                 ttca      -5.778          1.826           0.0         NaN        NaN
+26      mean, 22 natural classification      -3.522          1.029           NaN        1/22  different
+27           mean, 4 natural regression       0.018          0.012           NaN         0/4  different
+28  mean, Q10: 5 natural classification      -2.327          0.701           NaN         0/5  different
+29      mean, Q10: 2 natural regression       0.025          0.008           NaN         0/2  different
+
+B1-noRet minus P
+                                   what  difference  sd over seeds  seeds better sets better    verdict
+0                        ace_inhibitory      -0.678          0.841           1.0         NaN        NaN
+1                              allergen      -2.359          2.721           1.0         NaN        NaN
+2                             antiaging      -0.020          9.333           3.0         NaN        NaN
+3                         antibacterial      -0.766          0.745           1.0         NaN        NaN
+4                            anticancer      -0.669          0.862           3.0         NaN        NaN
+5                          antidiabetic      -0.256          1.954           1.0         NaN        NaN
+6                            antifungal      -0.853          0.778           1.0         NaN        NaN
+7                       antiinflamatory      -2.412          1.683           0.0         NaN        NaN
+8                         antimicrobial      -0.994          0.523           0.0         NaN        NaN
+9              antimicrobial_E_coli_mic       0.012          0.023           2.0         NaN        NaN
+10       antimicrobial_P_aeruginosa_mic      -0.001          0.026           1.0         NaN        NaN
+11           antimicrobial_S_aureus_mic       0.010          0.015           2.0         NaN        NaN
+12                          antioxidant      -0.095          3.039           3.0         NaN        NaN
+13                        antiparasitic      -1.093          1.054           1.0         NaN        NaN
+14                            antiviral      -0.492          1.792           2.0         NaN        NaN
+15                                  bbp      -0.771          5.614           3.0         NaN        NaN
+16                                  cpp      -3.420          4.411           1.0         NaN        NaN
+17                     dppiv_inhibitors      -2.239          2.464           1.0         NaN        NaN
+18                            hemolytic      -0.134          1.277           2.0         NaN        NaN
+19                       hemolytic_hc50       0.020          0.018           1.0         NaN        NaN
+20                         neuropeptide       0.613          1.407           2.0         NaN        NaN
+21                           neurotoxin      -1.718          1.290           0.0         NaN        NaN
+22                           nonfouling      -0.013          0.545           3.0         NaN        NaN
+23                       quorum_sensing      -8.404          5.680           1.0         NaN        NaN
+24                             toxicity      -1.220          2.041           3.0         NaN        NaN
+25                                 ttca      -3.086          1.134           0.0         NaN        NaN
+26      mean, 22 natural classification      -1.413          0.370           NaN        1/22  different
+27           mean, 4 natural regression       0.010          0.007           NaN         1/4  different
+28  mean, Q10: 5 natural classification      -0.590          0.810           NaN         0/5  different
+29      mean, Q10: 2 natural regression       0.016          0.007           NaN         0/2  different

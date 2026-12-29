@@ -55,7 +55,7 @@ def main():
                 assert (z["test_row"] == np.array(SPLIT[f"seed_{f}"]["test"])).all()
                 pred[m, f, s] = z["test_score"]
     models = list(dict.fromkeys(k[0] for k in pred))
-    pairs = [(a, None) for a in models] + [("RF", "RF"), ("B0", "B0"), ("B1", "B1")] + [("RF", m) for m in models[1:]] + [("B0", "P"), ("B1", "P"), ("B0", "B1")]
+    pairs = [(a, None) for a in models] + [("RF", "RF"), ("B0", "B0"), ("B1", "B1"), ("P", "P")] + [("RF", m) for m in models[1:]] + [("B0", "P"), ("B1", "P"), ("B1-noRet", "P"), ("B0", "B1")]
     rows = []
     for a, b in pairs:
         for f in range(5):
@@ -68,7 +68,7 @@ def main():
     g = t.groupby(["model", "fold"], sort=False)[["mae", "r2", "spearman"]].mean()
     base = g["mae"].unstack(0)
     out = g.groupby("model", sort=False).agg(mae=("mae", "mean"), sd=("mae", lambda v: v.std(ddof=0)), r2=("r2", "mean"), spearman=("spearman", "mean"))
-    for ref in ("RF", "B0"):
+    for ref in ("RF", "B0", "P"):
         d = base.sub(base[ref], axis=0)
         out[f"minus {ref}"] = [f"{d[m].mean():+.3f}±{d[m].std(ddof=0):.3f} ({int((d[m] < 0).sum())}/5)" for m in out.index]
     print(out.round(3).to_string())
