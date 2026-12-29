@@ -1,0 +1,1 @@
+{"variant": "B0", "split": "random_split", "fold": 1, "shift": 0, "run_seed": 43, "new_lr": 0.01, "lr": 5e-05, "best_valid_loss": 0.20736633241176605, "best_epoch": 19, "epochs": 24, "valid_mae": 0.3354784638056686, "test_mae": 0.3345723812692076, "seconds": 123.1, "precision": "bf16", "code_commit": "a1e2a7e91ba9-dirty"}

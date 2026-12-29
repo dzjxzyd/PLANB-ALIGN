@@ -1,0 +1,1 @@
+{"variant": "F", "split": "ecfp_split", "fold": 3, "shift": 0, "run_seed": 45, "new_lr": 0.01, "lr": 5e-05, "best_valid_loss": 0.7351886034011841, "best_epoch": 8, "epochs": 13, "valid_mae": 0.6382938847550184, "test_mae": 0.6485265153815224, "seconds": 35.1, "precision": "fp32", "code_commit": "a1e2a7e91ba9-dirty"}
