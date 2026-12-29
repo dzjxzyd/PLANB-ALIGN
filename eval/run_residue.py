@@ -103,13 +103,13 @@ class TwoRates(Trainer):
         return self.optimizer
 
 
-def run(variant, split_name, fold, shift, new_lr, out):
+def run(variant, split_name, fold, shift, new_lr, out, lr=5e-5):
     seed = 42 + fold + shift
     smiles = variant in SMILES
     x = pd.read_csv(BENCH / D / ("smiles.csv" if smiles else "fasta.csv"))["feature"].astype(str).tolist()
     y = [float(v) for v in pd.read_csv(BENCH / D / "label.csv")["feature"]]
     split = json.loads((BENCH / D / f"{split_name}.json").read_text())[f"seed_{fold}"]
-    cfg = R.PLMConfig(model_name=variant, task_type="regression", runtime=R.RuntimeSettings(bf16=smiles), training=R.TrainingSettings(learning_rate=5e-5))
+    cfg = R.PLMConfig(model_name=variant, task_type="regression", runtime=R.RuntimeSettings(bf16=smiles), training=R.TrainingSettings(learning_rate=lr))
     task = R.build_task_adapter("regression")
     R.set_seed(seed)
     if smiles:
@@ -155,7 +155,7 @@ def run(variant, split_name, fold, shift, new_lr, out):
         shutil.rmtree(tmp, ignore_errors=True)
     mae = {k: float(np.abs(npz[f"{k}_true"] - npz[f"{k}_score"]).mean()) for k in ("valid", "test")}
     np.savez_compressed(out.with_suffix(".npz"), **npz)
-    out.with_suffix(".tmp").write_text(json.dumps({"variant": variant, "split": split_name, "fold": fold, "shift": shift, "run_seed": seed, "new_lr": new_lr, "best_valid_loss": min(val)[0],
+    out.with_suffix(".tmp").write_text(json.dumps({"variant": variant, "split": split_name, "fold": fold, "shift": shift, "run_seed": seed, "new_lr": new_lr, "lr": lr, "best_valid_loss": min(val)[0],
                                                    "best_epoch": round(min(val)[1]), "epochs": len(val), "valid_mae": mae["valid"], "test_mae": mae["test"], "seconds": round(seconds, 1),
                                                    "precision": "bf16" if smiles else "fp32", "code_commit": code_commit()}))
     out.with_suffix(".tmp").rename(out)
@@ -169,6 +169,7 @@ if __name__ == "__main__":
     ap.add_argument("--folds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     ap.add_argument("--shifts", type=int, nargs="+", default=[0])
     ap.add_argument("--new-lr", type=float, default=1e-3)
+    ap.add_argument("--lr", type=float, default=5e-5, help="everything else; 5e-5 is the benchmark's protocol, other values answer whether a tuned baseline would catch up")
     ap.add_argument("--out", required=True, help="folder inside results/")
     a = ap.parse_args()
     torch.set_num_threads(1)
@@ -186,7 +187,7 @@ if __name__ == "__main__":
                 except FileExistsError:
                     continue
                 try:
-                    r = run(v, a.split, f, s, a.new_lr, out)
+                    r = run(v, a.split, f, s, a.new_lr, out, a.lr)
                     print(f"[done] {v} {a.split} {f} {s} {r[0]:.4f} {r[1]:.0f}s {r[2]} epochs", flush=True)
                 except Exception:
                     out.with_suffix(".error").write_text(traceback.format_exc())
