@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "allergen", "fold_seed": 0, "metric": "roc-auc", "a_to_a": 78.7319422150883, "a_to_s": 71.31913030789435, "strength_a": 1000, "s_to_a": 67.9045673427696, "s_to_s": 77.79804465197722, "strength_s": 1000, "n": [2030, 253, 255], "code_commit": "582fc194cf99"}

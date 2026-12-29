@@ -1,0 +1,1 @@
+{"model_tag": "B1", "dataset": "nonfouling", "fold_seed": 3, "metric": "roc-auc", "a_to_a": 74.91804799604157, "a_to_s": 67.53695571499259, "strength_a": 1000, "s_to_a": 71.8603104898565, "s_to_s": 76.16047130133597, "strength_s": 1, "n": [5760, 720, 720], "code_commit": "3933e36a4250"}

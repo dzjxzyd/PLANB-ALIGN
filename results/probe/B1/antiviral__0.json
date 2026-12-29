@@ -1,0 +1,1 @@
+{"model_tag": "B1", "dataset": "antiviral", "fold_seed": 0, "metric": "roc-auc", "a_to_a": 82.97226096389277, "a_to_s": 73.03812180381219, "strength_a": 1000, "s_to_a": 74.52502711916938, "s_to_s": 79.30187509685418, "strength_s": 100, "n": [6228, 778, 779], "code_commit": "3933e36a4250"}

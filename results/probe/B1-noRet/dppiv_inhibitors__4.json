@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "dppiv_inhibitors", "fold_seed": 4, "metric": "roc-auc", "a_to_a": 80.80729166666666, "a_to_s": 68.20312500000001, "strength_a": 1000, "s_to_a": 64.71354166666666, "s_to_s": 71.45833333333333, "strength_s": 100, "n": [1014, 126, 128], "code_commit": "582fc194cf99"}

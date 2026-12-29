@@ -1,0 +1,1 @@
+{"model_tag": "B1", "dataset": "neuropeptide", "fold_seed": 1, "metric": "roc-auc", "a_to_a": 77.92005380620711, "a_to_s": 67.71562902172296, "strength_a": 1000, "s_to_a": 66.53021102121853, "s_to_s": 75.55568489739959, "strength_s": 100, "n": [6949, 868, 870], "code_commit": "3933e36a4250"}

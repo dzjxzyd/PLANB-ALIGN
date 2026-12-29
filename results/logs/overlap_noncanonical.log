@@ -1,0 +1,31 @@
+             dataset                                   source  molecules  seen   share  share_of_positives  share_of_negatives
+0   nc-antibacterial    PubChem part of the PeptideCLM-2 data       1644   153  0.0931              0.1780              0.0050
+1   nc-antibacterial  ESM Atlas part of the PeptideCLM-2 data       1644     0  0.0000              0.0000              0.0000
+2   nc-antibacterial                         HELM-BERT chembl       1644    34  0.0207              0.0406              0.0000
+3   nc-antibacterial                          HELM-BERT cremp       1644     1  0.0006              0.0000              0.0012
+4   nc-antibacterial                       HELM-BERT propedia       1644     0  0.0000              0.0000              0.0000
+5   nc-antibacterial                    HELM-BERT cycpeptmpdb       1644     0  0.0000              0.0000              0.0000
+6      nc-antifungal    PubChem part of the PeptideCLM-2 data        403    41  0.1017              0.2020              0.0000
+7      nc-antifungal  ESM Atlas part of the PeptideCLM-2 data        403     0  0.0000              0.0000              0.0000
+8      nc-antifungal                         HELM-BERT chembl        403    12  0.0298              0.0591              0.0000
+9      nc-antifungal                          HELM-BERT cremp        403     1  0.0025              0.0000              0.0050
+10     nc-antifungal                       HELM-BERT propedia        403     0  0.0000              0.0000              0.0000
+11     nc-antifungal                    HELM-BERT cycpeptmpdb        403     0  0.0000              0.0000              0.0000
+12  nc-antimicrobial    PubChem part of the PeptideCLM-2 data       2453   188  0.0766              0.1477              0.0008
+13  nc-antimicrobial  ESM Atlas part of the PeptideCLM-2 data       2453     0  0.0000              0.0000              0.0000
+14  nc-antimicrobial                         HELM-BERT chembl       2453    61  0.0249              0.0482              0.0000
+15  nc-antimicrobial                          HELM-BERT cremp       2453     1  0.0004              0.0000              0.0008
+16  nc-antimicrobial                       HELM-BERT propedia       2453     0  0.0000              0.0000              0.0000
+17  nc-antimicrobial                    HELM-BERT cycpeptmpdb       2453     0  0.0000              0.0000              0.0000
+18      nc-hemolytic    PubChem part of the PeptideCLM-2 data       3904   266  0.0681              0.1320              0.0016
+19      nc-hemolytic  ESM Atlas part of the PeptideCLM-2 data       3904     0  0.0000              0.0000              0.0000
+20      nc-hemolytic                         HELM-BERT chembl       3904    78  0.0200              0.0392              0.0000
+21      nc-hemolytic                          HELM-BERT cremp       3904     2  0.0005              0.0000              0.0010
+22      nc-hemolytic                       HELM-BERT propedia       3904     1  0.0003              0.0000              0.0005
+23      nc-hemolytic                    HELM-BERT cycpeptmpdb       3904     0  0.0000              0.0000              0.0000
+24      nc-cpp_pampa    PubChem part of the PeptideCLM-2 data       6970   571  0.0819                 NaN                 NaN
+25      nc-cpp_pampa  ESM Atlas part of the PeptideCLM-2 data       6970     0  0.0000                 NaN                 NaN
+26      nc-cpp_pampa                         HELM-BERT chembl       6970     0  0.0000                 NaN                 NaN
+27      nc-cpp_pampa                          HELM-BERT cremp       6970     0  0.0000                 NaN                 NaN
+28      nc-cpp_pampa                       HELM-BERT propedia       6970     0  0.0000                 NaN                 NaN
+29      nc-cpp_pampa                    HELM-BERT cycpeptmpdb       6970  6970  1.0000                 NaN                 NaN

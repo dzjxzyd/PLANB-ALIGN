@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "neurotoxin", "fold_seed": 3, "metric": "roc-auc", "a_to_a": 68.58064516129032, "a_to_s": 63.451612903225815, "strength_a": 100, "s_to_a": 62.2811059907834, "s_to_s": 64.39170506912443, "strength_s": 100, "n": [2527, 315, 317], "code_commit": "582fc194cf99"}

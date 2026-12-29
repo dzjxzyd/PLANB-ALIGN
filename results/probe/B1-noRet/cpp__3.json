@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "cpp", "fold_seed": 3, "metric": "roc-auc", "a_to_a": 80.58769513314968, "a_to_s": 73.89348025711662, "strength_a": 100, "s_to_a": 72.25895316804407, "s_to_s": 77.34618916437098, "strength_s": 100, "n": [1836, 229, 231], "code_commit": "582fc194cf99"}

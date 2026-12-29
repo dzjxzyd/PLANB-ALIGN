@@ -1,0 +1,1 @@
+{"model_tag": "untrained", "dataset": "hemolytic", "fold_seed": 1, "metric": "roc-auc", "a_to_a": 82.47428336305033, "a_to_s": 58.19777808256755, "strength_a": 100, "s_to_a": 66.81936634206556, "s_to_s": 79.46509395144699, "strength_s": 100, "n": [3444, 430, 432], "code_commit": "2b4d063ebe99"}

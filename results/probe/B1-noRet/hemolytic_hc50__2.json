@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "hemolytic_hc50", "fold_seed": 2, "metric": "mae", "a_to_a": 0.4582826766681327, "a_to_s": 0.6850645043104148, "strength_a": 0.001, "s_to_a": 2.2317269378543485, "s_to_s": 0.47187160211413764, "strength_s": 0.001, "n": [1540, 192, 194], "code_commit": "582fc194cf99"}

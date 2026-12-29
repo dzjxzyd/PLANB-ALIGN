@@ -1,0 +1,11 @@
+{
+ "rows": 1957488,
+ "dropped_nonstandard_or_long": 0,
+ "held_out": 20000,
+ "train": 1937488,
+ "seed": 0,
+ "tokens_mean": 207.52312044824797,
+ "tokens_max": 485,
+ "tokens_total": 406224018,
+ "seconds": 97
+}

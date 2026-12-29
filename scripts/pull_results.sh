@@ -1,6 +1,7 @@
 #!/bin/bash
 # Run on Sonic: copy results, logs and final checkpoints from the rented GPU machine. Nothing is deleted on either side.
-HOST=${1:-root@84.109.43.112}; PORT=${2:-40222}; KEY=${3:-$HOME/.ssh/id_vm}
+[ $# = 3 ] || { echo "usage: pull_results.sh <user@host> <port> <key file>"; exit 1; }
+HOST=$1; PORT=$2; KEY=$3
 OUT=$(cd "$(dirname "$0")/../.." && pwd)/results-PLANB-ALIGN
 mkdir -p "$OUT/runs"
 E="ssh -i $KEY -p $PORT -o BatchMode=yes"

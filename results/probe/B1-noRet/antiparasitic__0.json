@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "antiparasitic", "fold_seed": 0, "metric": "roc-auc", "a_to_a": 85.97314096715328, "a_to_s": 76.03929060218978, "strength_a": 1000, "s_to_a": 80.5870780109489, "s_to_s": 83.86177007299271, "strength_s": 1000, "n": [5404, 675, 676], "code_commit": "582fc194cf99"}

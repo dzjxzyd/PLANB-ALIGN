@@ -1,0 +1,53 @@
+dataset,source,test_share_mean_of_5,all_share
+ace_inhibitory,UniRef50 pairs,0.0023,0.0025
+ace_inhibitory,UniParc up to 50,0.2761,0.2974
+allergen,UniRef50 pairs,0.0635,0.0382
+allergen,UniParc up to 50,0.418,0.4614
+antiaging,UniRef50 pairs,0.0143,0.0128
+antiaging,UniParc up to 50,0.6536,0.6953
+antibacterial,UniRef50 pairs,0.5328,0.3348
+antibacterial,UniParc up to 50,0.7954,0.6342
+anticancer,UniRef50 pairs,0.4301,0.2936
+anticancer,UniParc up to 50,0.801,0.7459
+antidiabetic,UniRef50 pairs,0.0368,0.0324
+antidiabetic,UniParc up to 50,0.5855,0.6192
+antifungal,UniRef50 pairs,0.5229,0.3344
+antifungal,UniParc up to 50,0.811,0.7093
+antiinflamatory,UniRef50 pairs,0.2579,0.2326
+antiinflamatory,UniParc up to 50,0.6094,0.5863
+antimicrobial,UniRef50 pairs,0.4866,0.3323
+antimicrobial,UniParc up to 50,0.7803,0.6729
+antioxidant,UniRef50 pairs,0.0143,0.0099
+antioxidant,UniParc up to 50,0.4027,0.4345
+antiparasitic,UniRef50 pairs,0.4837,0.3168
+antiparasitic,UniParc up to 50,0.8148,0.8012
+antiviral,UniRef50 pairs,0.3312,0.2334
+antiviral,UniParc up to 50,0.6321,0.5778
+bbp,UniRef50 pairs,0.0418,0.0331
+bbp,UniParc up to 50,0.6299,0.5774
+cpp,UniRef50 pairs,0.2139,0.1468
+cpp,UniParc up to 50,0.7247,0.7287
+dppiv_inhibitors,UniRef50 pairs,0.0016,0.0008
+dppiv_inhibitors,UniParc up to 50,0.6062,0.6546
+hemolytic,UniRef50 pairs,0.3426,0.2116
+hemolytic,UniParc up to 50,0.6347,0.5195
+neuropeptide,UniRef50 pairs,0.2034,0.1521
+neuropeptide,UniParc up to 50,0.6078,0.5403
+neurotoxin,UniRef50 pairs,0.6435,0.5397
+neurotoxin,UniParc up to 50,0.889,0.9183
+nonfouling,UniRef50 pairs,0.0,0.0001
+nonfouling,UniParc up to 50,0.0936,0.0924
+quorum_sensing,UniRef50 pairs,0.0082,0.0163
+quorum_sensing,UniParc up to 50,0.502,0.4531
+toxicity,UniRef50 pairs,0.6939,0.5658
+toxicity,UniParc up to 50,0.9125,0.932
+ttca,UniRef50 pairs,0.0,0.0
+ttca,UniParc up to 50,0.7126,0.7411
+antimicrobial_E_coli_mic,UniRef50 pairs,0.0405,0.059
+antimicrobial_E_coli_mic,UniParc up to 50,0.509,0.4441
+antimicrobial_P_aeruginosa_mic,UniRef50 pairs,0.0376,0.0443
+antimicrobial_P_aeruginosa_mic,UniParc up to 50,0.5624,0.4443
+antimicrobial_S_aureus_mic,UniRef50 pairs,0.0714,0.0648
+antimicrobial_S_aureus_mic,UniParc up to 50,0.4813,0.4348
+hemolytic_hc50,UniRef50 pairs,0.0402,0.0472
+hemolytic_hc50,UniParc up to 50,0.3979,0.337

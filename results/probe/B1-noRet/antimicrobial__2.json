@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "antimicrobial", "fold_seed": 2, "metric": "roc-auc", "a_to_a": 85.55026658139377, "a_to_s": 79.25504468667265, "strength_a": 100, "s_to_a": 72.0827579615013, "s_to_s": 84.16612982564388, "strength_s": 1000, "n": [42352, 5294, 5295], "code_commit": "582fc194cf99"}

@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+# weights are larger than GitHub takes (127 MB each); mails hold private addresses
+*.safetensors
+*.pt
+*.eml

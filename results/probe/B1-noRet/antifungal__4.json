@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "antifungal", "fold_seed": 4, "metric": "roc-auc", "a_to_a": 87.0162908421537, "a_to_s": 79.02512655315232, "strength_a": 1000, "s_to_a": 76.93216751035436, "s_to_s": 83.56925908881729, "strength_s": 1000, "n": [10309, 1288, 1290], "code_commit": "582fc194cf99"}

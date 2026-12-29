@@ -1,0 +1,1 @@
+{"model_tag": "B1", "dataset": "antiaging", "fold_seed": 1, "metric": "roc-auc", "a_to_a": 52.51700680272109, "a_to_s": 57.68707482993197, "strength_a": 0.1, "s_to_a": 48.027210884353735, "s_to_s": 52.38095238095239, "strength_s": 0.1, "n": [438, 54, 56], "code_commit": "3933e36a4250"}

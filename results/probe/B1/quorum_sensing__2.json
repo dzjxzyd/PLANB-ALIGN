@@ -1,0 +1,1 @@
+{"model_tag": "B1", "dataset": "quorum_sensing", "fold_seed": 2, "metric": "roc-auc", "a_to_a": 79.7979797979798, "a_to_s": 64.81481481481481, "strength_a": 1000, "s_to_a": 63.8047138047138, "s_to_s": 65.31986531986533, "strength_s": 1, "n": [392, 49, 49], "code_commit": "3933e36a4250"}

@@ -1,0 +1,28 @@
+drawn {'PubChem small molecules': 193015, 'ESM Atlas natural peptides': 16883, 'LMSD lipids': 102}
+{
+ "available": {
+  "PubChem small molecules": 108116047,
+  "ESM Atlas natural peptides": 9538596,
+  "LMSD lipids": 48654
+ },
+ "looked_at": 200053,
+ "fate": {
+  "kept": 200000,
+  "a random spelling changes the molecule": 52,
+  "benchmark molecule": 1
+ },
+ "kept": {
+  "PubChem small molecules": 183796,
+  "ESM Atlas natural peptides": 16107,
+  "LMSD lipids": 97
+ },
+ "held_out": 2000,
+ "seed": 0,
+ "tokens": {
+  "PubChem small molecules": 25.5,
+  "ESM Atlas natural peptides": 312.0,
+  "LMSD lipids": 38.1
+ },
+ "tokens_mean": 48.553555,
+ "tokens_max": 605
+}

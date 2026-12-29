@@ -1,0 +1,1 @@
+{"model_tag": "B1", "dataset": "antimicrobial_E_coli_mic", "fold_seed": 3, "metric": "mae", "a_to_a": 0.5976560573553821, "a_to_s": 0.6202469869382126, "strength_a": 0.01, "s_to_a": 1.4473549553811114, "s_to_s": 0.5979690055385786, "strength_s": 0.1, "n": [2563, 320, 321], "code_commit": "3933e36a4250"}

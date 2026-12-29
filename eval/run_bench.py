@@ -93,6 +93,8 @@ def run(tag, dataset, fold, precision, lr, protocol, out, shift=0):
     x, y, split = load(dataset, M.input_column(tag), fold)
     set_seed(seed)
     model, tokenize, pad = M.build(tag, reg)
+    if tag.startswith("P") and dataset in NONCANON:  # --analogues: PepBERT takes 50 residues, a few analogue sequences are longer
+        x = [v[:50] for v in x]
     used = sorted({i for part in split.values() for i in part})
     ids = tokens(tag, dataset, x, used, tokenize)
     y = [task.encode_label(v) for v in y]

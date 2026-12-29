@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "antimicrobial_P_aeruginosa_mic", "fold_seed": 0, "metric": "mae", "a_to_a": 0.5163585065593624, "a_to_s": 0.5199870050815426, "strength_a": 0.1, "s_to_a": 1.0455623291231089, "s_to_s": 0.5157647952630191, "strength_s": 0.1, "n": [1192, 149, 149], "code_commit": "582fc194cf99"}

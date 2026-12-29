@@ -1,0 +1,1 @@
+{"model_tag": "B1", "dataset": "antidiabetic", "fold_seed": 4, "metric": "roc-auc", "a_to_a": 68.85839527348962, "a_to_s": 56.008195159138566, "strength_a": 100, "s_to_a": 58.54297693920336, "s_to_s": 67.74347246045359, "strength_s": 1000, "n": [2422, 302, 304], "code_commit": "3933e36a4250"}

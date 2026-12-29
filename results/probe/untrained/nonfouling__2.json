@@ -1,0 +1,1 @@
+{"model_tag": "untrained", "dataset": "nonfouling", "fold_seed": 2, "metric": "roc-auc", "a_to_a": 75.28872282608695, "a_to_s": 41.57068305335969, "strength_a": 100, "s_to_a": 57.29990118577075, "s_to_s": 77.31827445652173, "strength_s": 100, "n": [5760, 720, 720], "code_commit": "2b4d063ebe99"}

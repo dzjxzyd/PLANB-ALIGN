@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "antimicrobial_S_aureus_mic", "fold_seed": 0, "metric": "mae", "a_to_a": 0.6328252516267817, "a_to_s": 0.640917797864724, "strength_a": 0.1, "s_to_a": 1.97910118407956, "s_to_s": 0.6131627061763524, "strength_s": 0.01, "n": [2257, 282, 283], "code_commit": "582fc194cf99"}

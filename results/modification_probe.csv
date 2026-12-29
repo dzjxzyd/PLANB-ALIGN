@@ -1,0 +1,4 @@
+model,probe_auc_d,probe_auc_nme,mlm_loss_chembl,mlm_accuracy_chembl,mlm_loss_cremp,mlm_accuracy_cremp
+B0,73.3,94.45,0.2114,0.9318,0.2003,0.9304
+B1,58.88,89.76,0.1903,0.9329,0.1958,0.9254
+B1-noRet,53.05,81.51,0.8462,0.7993,0.6764,0.8324

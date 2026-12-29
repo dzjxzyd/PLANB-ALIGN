@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "antioxidant", "fold_seed": 4, "metric": "roc-auc", "a_to_a": 61.76969696969697, "a_to_s": 53.599999999999994, "strength_a": 100, "s_to_a": 54.72323232323232, "s_to_s": 62.29494949494949, "strength_s": 1000, "n": [1782, 222, 224], "code_commit": "582fc194cf99"}

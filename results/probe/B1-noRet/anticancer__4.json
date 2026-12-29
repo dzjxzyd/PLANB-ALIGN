@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "anticancer", "fold_seed": 4, "metric": "roc-auc", "a_to_a": 86.81321486928107, "a_to_s": 81.04283380018673, "strength_a": 1000, "s_to_a": 78.31356500933707, "s_to_s": 87.29173961251166, "strength_s": 1000, "n": [9610, 1201, 1202], "code_commit": "582fc194cf99"}

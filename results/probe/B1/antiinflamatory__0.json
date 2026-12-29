@@ -1,0 +1,1 @@
+{"model_tag": "B1", "dataset": "antiinflamatory", "fold_seed": 0, "metric": "roc-auc", "a_to_a": 76.81948228882834, "a_to_s": 67.01634877384195, "strength_a": 100, "s_to_a": 70.66689373297002, "s_to_s": 72.22343324250681, "strength_s": 10, "n": [6132, 766, 767], "code_commit": "3933e36a4250"}

@@ -1,0 +1,1 @@
+{"model_tag": "B1", "dataset": "ace_inhibitory", "fold_seed": 4, "metric": "roc-auc", "a_to_a": 77.3917519140449, "a_to_s": 78.10268287975293, "strength_a": 0.1, "s_to_a": 75.71575628900469, "s_to_s": 79.06453065688736, "strength_s": 0.1, "n": [2829, 353, 355], "code_commit": "3933e36a4250"}

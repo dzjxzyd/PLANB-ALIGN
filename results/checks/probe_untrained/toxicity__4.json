@@ -1,0 +1,1 @@
+{"model_tag": "untrained", "dataset": "toxicity", "fold_seed": 4, "metric": "roc-auc", "a_to_a": 73.31429211469533, "a_to_s": 43.31877240143369, "strength_a": 10, "s_to_a": 50.770049283154115, "s_to_s": 65.67540322580645, "strength_s": 100, "n": [3244, 405, 407], "code_commit": "2b4d063ebe99"}

@@ -1,0 +1,1 @@
+{"model_tag": "B1-noRet", "dataset": "ttca", "fold_seed": 2, "metric": "roc-auc", "a_to_a": 81.98332340678976, "a_to_s": 60.750446694461004, "strength_a": 1000, "s_to_a": 72.30494341870161, "s_to_s": 75.67004169148302, "strength_s": 100, "n": [945, 118, 119], "code_commit": "582fc194cf99"}

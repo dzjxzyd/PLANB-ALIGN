@@ -1,0 +1,1 @@
+{"model_tag": "B1", "dataset": "bbp", "fold_seed": 3, "metric": "roc-auc", "a_to_a": 59.61887477313975, "a_to_s": 63.70235934664247, "strength_a": 100, "s_to_a": 52.994555353901994, "s_to_s": 60.254083484573506, "strength_s": 0.1, "n": [532, 66, 67], "code_commit": "3933e36a4250"}
