@@ -1,0 +1,16 @@
+[done] L ecfp_split 0 0 0.6432 19s 10 epochs
+[done] L ecfp_split 1 0 0.5501 22s 12 epochs
+[done] L ecfp_split 2 0 0.5642 28s 15 epochs
+[done] L ecfp_split 3 0 0.6132 20s 10 epochs
+[done] L ecfp_split 4 0 0.6400 19s 9 epochs
+[done] L ecfp_split 0 100 0.6556 17s 8 epochs
+[done] L ecfp_split 1 100 0.5640 29s 14 epochs
+[done] L ecfp_split 2 100 0.5793 32s 16 epochs
+[done] L ecfp_split 3 100 0.6515 18s 9 epochs
+[done] L ecfp_split 4 100 0.6414 16s 8 epochs
+[done] L ecfp_split 0 200 0.6054 30s 15 epochs
+[done] L ecfp_split 1 200 0.5767 37s 18 epochs
+[done] L ecfp_split 2 200 0.5887 26s 13 epochs
+[done] L ecfp_split 3 200 0.5943 22s 11 epochs
+[done] L ecfp_split 4 200 0.6239 20s 10 epochs
+[worker finished]

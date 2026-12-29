@@ -3,7 +3,7 @@
 PeptideCLM-2 (`aaronfeller/peptideclm-2-mlm-small`, SMILES) is trained so that its vector of a natural peptide points to the vector that the
 frozen PepBERT-large (`dzjxzyd/PepBERT-large-UniParc`, letters) gives for the same peptide. Specification: `spec/peptide-lm-v3-plan-b.md` and
 `spec/peptide-lm-v3-eval.md` (28 December 2026). Everything that was measured is in `results/`; the reports are in Chinese:
-`results/final_report.md` (one to two pages), `results/premise_check.md` (was the idea right?), `results/G1_report.md` (half-way report).
+`results/final_report.md` (one to two pages), `results/premise_check.md` (was the idea right?), `results/residue_experiment.md` (the better way), `results/G1_report.md` (half-way report).
 
 ## Results
 
@@ -27,6 +27,16 @@ Rows marked "paper" are copied from the paper.
    Without pretraining the same network gets 0.655. Any new model for modified peptides should beat 0.606 first.
 4. **The four modified-peptide classification sets cannot rank models.** A C-terminal amide alone gives an AUC of about 85 to 90, and `fasta.csv` of these sets gives the label away
    (the amide is written as a final `X` for positives only).
+
+5. **PepBERT with one extra vector per residue that describes the real monomer** (D, N-methyl, ring closure, chemistry) is the only single model that is near the top in both tests
+   on `nc-cpp_pampa`. It does not beat letters alone on the benchmark's split, but it does where the same sequence carries other modifications:
+
+   | model | `ecfp_split`, MAE (new sequences) | `random_split`, MAE (known sequences, other modifications) |
+   |---|---|---|
+   | **PepBERT + residue vectors** | 0.601±0.012 | 0.298±0.018 |
+   | PepBERT, letters only | 0.606±0.030 | 0.452±0.010 |
+   | B1-noRet | 0.630±0.019 | 0.311±0.023 |
+   | random forest on ECFP6 | 0.647±0.004 | 0.358±0.006 |
 
 ## Folders
 
@@ -69,7 +79,8 @@ and `rule` (any modification means positive; `input_mode` `rule`). `results/runs
 `final_report.md` (Chinese) answers the plan's questions Q1 to Q3; `final_tables.md` has every data set in the layout of the paper's tables 2, 3 and 4, the
 paired comparisons and B-X; `G1_report.md` has the diagnostics E1 to E4 and the overlap with pretraining data. Extra analyses: `diag/gain_vs_gap.py` (which data
 sets gain), `diag/gain_by_overlap.py` (test peptides inside and outside the alignment data), `eval/repeats.py` (three runs per split on the quick subset),
-`diag/modified_premise.py` and `diag/modified_retrieval.py` (`premise_check.md`).
+`diag/modified_premise.py` and `diag/modified_retrieval.py` (`premise_check.md`),
+`eval/run_residue.py`, `data/monomers.py` and `diag/residue_report.py` (`residue_experiment.md`; started with `scripts/residue_final.sh 1e-2`).
 
 **Not in this repository:** the weights (127 MB per model, more than GitHub takes in one file) and the prepared alignment data (can be rebuilt).
 PepBenchmark has no licence, and the `.npz` files hold its labels, so keep the repository private or remove them before making it public.

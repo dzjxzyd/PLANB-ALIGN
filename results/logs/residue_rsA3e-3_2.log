@@ -1,0 +1,4 @@
+[done] FDM ecfp_split 1 0 0.5955 26s 13 epochs
+[done] FDM ecfp_split 2 0 0.5939 32s 16 epochs
+[done] FDM ecfp_split 4 0 0.6278 35s 17 epochs
+[worker finished]

@@ -1,0 +1,11 @@
+[done] L random_split 0 0 0.4438 59s 20 epochs
+[done] L random_split 3 0 0.4647 64s 17 epochs
+[done] F random_split 1 0 0.3694 86s 23 epochs
+[done] FD random_split 0 0 0.3036 83s 22 epochs
+[done] FD random_split 3 0 0.2705 114s 30 epochs
+[done] FDM random_split 1 0 0.3059 93s 24 epochs
+[done] FDM random_split 4 0 0.2828 102s 26 epochs
+[done] FDM-shuffled random_split 0 0 0.5174 62s 20 epochs
+[done] FDM-shuffled random_split 3 0 0.5308 60s 22 epochs
+[done] B1-noRet random_split 4 0 0.3024 123s 24 epochs
+[worker finished]

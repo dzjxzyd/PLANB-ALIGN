@@ -1,0 +1,14 @@
+[done] F ecfp_split 4 0 0.7060 20s 9 epochs
+[done] FD ecfp_split 0 0 0.6203 39s 11 epochs
+[done] FDM-shuffled ecfp_split 0 0 0.7064 68s 18 epochs
+[done] FDM-shuffled ecfp_split 4 0 0.6855 63s 17 epochs
+[done] FDM-scratch ecfp_split 4 0 0.6399 26s 7 epochs
+[done] FDM ecfp_split 4 100 0.6047 70s 19 epochs
+[done] FD ecfp_split 0 100 0.6369 81s 22 epochs
+[done] FDM-shuffled ecfp_split 1 100 0.6764 62s 17 epochs
+[done] FDM-scratch ecfp_split 0 100 0.6291 26s 7 epochs
+[done] FDM-scratch ecfp_split 3 100 0.6114 30s 8 epochs
+[done] FDM ecfp_split 2 200 0.5992 67s 18 epochs
+[done] F ecfp_split 2 200 0.6705 44s 12 epochs
+[done] FD ecfp_split 3 200 0.6030 56s 18 epochs
+[worker finished]

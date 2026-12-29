@@ -1,0 +1,7 @@
+[done] B0 random_split 1 0 0.3346 123s 24 epochs
+[done] B0 random_split 3 0 0.3001 130s 27 epochs
+[done] B0 random_split 4 0 0.2965 116s 24 epochs
+[done] B1 random_split 1 0 0.3187 158s 33 epochs
+[done] B1 random_split 3 0 0.2970 138s 31 epochs
+[done] B1-noRet random_split 0 0 0.3504 142s 30 epochs
+[worker finished]

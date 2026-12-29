@@ -55,6 +55,8 @@
 
 ## 建议的下一步
 
+> 这个实验当天已经做完，结果在 `residue_experiment.md`：评测划分上 0.601，和 0.606 没有可分辨的差别；“同一条序列、不同修饰”的测试上 0.298 对 0.452。
+
 不再做 SMILES 对齐。以 PepBERT 读类似物序列为主干，把每个残基的修饰信息（D 型、N-甲基、成环、侧链的化学特征）加到对应位置，直接微调。不需要重新预训练，先在 `nc-cpp_pampa` 上试，目标是低于 0.606；同时要另做一个“同一条序列、不同修饰”的划分，专门检验修饰信息有没有用上。
 
 代码：`diag/modified_premise.py`、`diag/modified_retrieval.py`、`scripts/premise.sh`。结果：`modified_premise.csv`、`modified_retrieval.csv`、`extra/`。

@@ -1,0 +1,1 @@
+{"variant": "FDM", "split": "ecfp_split", "fold": 3, "shift": 0, "run_seed": 45, "new_lr": 0.003, "best_valid_loss": 0.5971623063087463, "best_epoch": 9, "epochs": 14, "valid_mae": 0.5702590945818224, "test_mae": 0.6088918842943821, "seconds": 28.5, "precision": "fp32", "code_commit": "40cb41506c2b-dirty"}
